@@ -1,0 +1,2335 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Ridhi Sidhi HMS – Hospital Management System</title>
+    <link rel="icon" href="assets/logo.jpg" type="image/jpeg" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/tailwind.css" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="font-sans antialiased">
+    <a
+      href="#home"
+      id="skip"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-acc focus:px-4 focus:py-2 focus:font-bold focus:text-[#1A0E00]"
+      >Skip to content</a
+    >
+
+    <div class="hidden bg-deep text-xs text-white lg:block">
+      <div
+        class="mx-auto flex max-w-6xl 2xl:max-w-7xl flex-wrap items-center justify-between gap-x-5 gap-y-2 px-5 py-2"
+      >
+        <div id="tbContact" class="flex flex-wrap items-center gap-x-5 gap-y-1">
+          <a
+            href="tel:+919782999690"
+            class="flex items-center gap-1.5 font-semibold hover:text-acc"
+            ><svg
+              viewBox="0 0 24 24"
+              width="14"
+              height="14"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"
+              /></svg
+            ><span>+91 9782999690</span></a
+          >
+          <a
+            href="mailto:info@ridhisidhisoftware.com"
+            class="flex items-center gap-1.5 font-semibold hover:text-acc"
+            aria-label="Email us"
+            ><svg
+              viewBox="0 0 24 24"
+              width="14"
+              height="14"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="M3 7l9 6 9-6" /></svg
+            ><span class="hidden sm:inline">info@ridhisidhisoftware.com</span
+            ><span class="sm:hidden">Email us</span></a
+          >
+        </div>
+        <div
+          id="tbSocial"
+          class="flex items-center gap-2"
+          aria-label="Social media"
+        >
+          <a
+            href="https://www.facebook.com/"
+            target="_blank"
+            rel="noopener"
+            aria-label="Facebook"
+            class="grid h-8 w-8 place-items-center rounded-full bg-white/10 hover:bg-acc hover:text-[#1A0E00]"
+            ><svg
+              viewBox="0 0 24 24"
+              width="15"
+              height="15"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"
+              /></svg></a
+          ><a
+            href="https://www.linkedin.com/"
+            target="_blank"
+            rel="noopener"
+            aria-label="LinkedIn"
+            class="grid h-8 w-8 place-items-center rounded-full bg-white/10 hover:bg-acc hover:text-[#1A0E00]"
+            ><svg
+              viewBox="0 0 24 24"
+              width="15"
+              height="15"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"
+              /></svg></a
+          ><a
+            href="https://x.com/"
+            target="_blank"
+            rel="noopener"
+            aria-label="X"
+            class="grid h-8 w-8 place-items-center rounded-full bg-white/10 hover:bg-acc hover:text-[#1A0E00]"
+            ><svg
+              viewBox="0 0 24 24"
+              width="15"
+              height="15"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M18.9 2H22l-7.2 8.2L23.3 22h-6.6l-5.2-6.8L5.6 22H2.5l7.7-8.8L1.9 2h6.8l4.7 6.2L18.9 2zm-1.2 18h1.7L7.3 3.9H5.5L17.7 20z"
+              /></svg></a
+          ><a
+            href="https://www.tiktok.com/"
+            target="_blank"
+            rel="noopener"
+            aria-label="TikTok"
+            class="grid h-8 w-8 place-items-center rounded-full bg-white/10 hover:bg-acc hover:text-[#1A0E00]"
+            ><svg
+              viewBox="0 0 24 24"
+              width="15"
+              height="15"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M16.6 2h-3.2v13.1a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.1 6.1 0 1 0 5.2 6V8.4a7.5 7.5 0 0 0 4.4 1.4V6.6a4.4 4.4 0 0 1-4.4-4.6z"
+              /></svg
+          ></a>
+        </div>
+      </div>
+    </div>
+    <header
+      class="sticky z-20 border-b border-line bg-bg"
+      style="top: env(safe-area-inset-top, 0px)"
+    >
+      <div
+        class="mx-auto flex max-w-6xl 2xl:max-w-7xl items-center justify-between px-5 py-3"
+      >
+        <a
+          href="#home"
+          class="flex min-w-0 items-center gap-2 text-sm font-extrabold text-brand sm:text-base"
+        >
+          <img
+            src="assets/logo.jpg"
+            alt="Ridhi Sidhi Software logo"
+            class="h-10 w-10 rounded-full object-cover"
+          />
+          <span>Ridhi Sidhi <span class="text-acc">HMS</span></span>
+        </a>
+        <nav
+          id="dnav"
+          class="ml-auto mr-3 hidden items-center gap-0.5 text-sm font-semibold lg:flex"
+          aria-label="Main"
+        ></nav>
+        <div class="flex shrink-0 items-center gap-2">
+          <a
+            href="#contact"
+            class="hidden shrink-0 rounded-lg bg-acc px-3 py-2 text-xs font-bold text-[#1A0E00] sm:px-4 sm:inline-block sm:text-sm"
+            ><span class="hidden sm:inline">Book a free demo</span
+            ><span class="sm:hidden">Book demo</span></a
+          ><button
+            id="menuBtn"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="drawer"
+            class="grid h-10 w-10 place-items-center rounded-lg border border-line lg:hidden"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <div data-page="home">
+        <!-- Hero -->
+        <section
+          class="relative mx-auto grid max-w-6xl 2xl:max-w-7xl gap-10 px-5 py-10 sm:py-14 lg:grid-cols-2 lg:py-20"
+        >
+          <div
+            class="pointer-events-none absolute inset-0 overflow-hidden"
+            aria-hidden="true"
+          >
+            <svg
+              class="fl absolute left-[4%] top-[8%]"
+              width="26"
+              height="26"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z"
+                fill="#F58220"
+                opacity=".35"
+              />
+            </svg>
+            <svg
+              class="fl absolute left-[46%] top-[4%]"
+              style="animation-delay: -2s"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z"
+                fill="var(--brand)"
+                opacity=".3"
+              />
+            </svg>
+            <svg
+              class="fl absolute right-[3%] top-[40%]"
+              style="animation-delay: -4s"
+              width="30"
+              height="30"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z"
+                fill="#F58220"
+                opacity=".28"
+              />
+            </svg>
+            <svg
+              class="fl absolute bottom-[6%] left-[40%]"
+              style="animation-delay: -1s"
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z"
+                fill="var(--brand)"
+                opacity=".28"
+              />
+            </svg>
+            <svg
+              class="fl absolute bottom-[10%] left-[8%]"
+              style="animation-delay: -3s"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z"
+                fill="#E5322D"
+                opacity=".3"
+              />
+            </svg>
+          </div>
+          <div class="flex flex-col justify-center">
+            <p class="text-sm font-bold text-acc">
+              Smart solutions. Better healthcare.
+            </p>
+            <h1
+              class="mt-3 text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl"
+              style="color: var(--brand)"
+            >
+              One patient record for every department.
+            </h1>
+            <p class="mt-5 max-w-md text-mute">
+              Our hospital management system connects the front desk, clinical
+              teams, lab, pharmacy and accounts, so your staff spend the day on
+              patients instead of paperwork.
+            </p>
+            <div class="mt-7 flex flex-wrap gap-3">
+              <a
+                href="#contact"
+                class="rounded-lg bg-deep px-5 py-3 text-sm font-bold text-white"
+                >Book a free demo</a
+              >
+              <a
+                href="#products"
+                class="rounded-lg border border-line bg-sf px-5 py-3 text-sm font-bold"
+                >Explore products</a
+              >
+            </div>
+            <ul class="mt-6 grid max-w-md gap-1 text-sm text-mute">
+              <li>✓ Accounts, HR and attendance included</li>
+              <li>✓ Works on local network, even when internet drops</li>
+              <li>✓ QR-verified reports on WhatsApp, SMS and email</li>
+            </ul>
+          </div>
+          <div
+            class="rounded-2xl border border-line bg-sf p-5 shadow-lg"
+            aria-label="Dashboard preview"
+          >
+            <div class="flex items-center justify-between">
+              <p class="font-bold">Hospital dashboard</p>
+              <span
+                class="flex items-center gap-2 rounded-full bg-[#E3F7EA] px-3 py-1 text-xs font-bold text-[#0F6B35]"
+                ><span class="pulse h-2 w-2 rounded-full bg-[#0F6B35]"></span
+                >Live</span
+              >
+            </div>
+            <svg
+              viewBox="0 0 400 60"
+              class="mt-3 h-12 w-full"
+              fill="none"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M0 30H70l8-6 8 6H120l8 4 10-34 10 46 8-16H200l10-8 12 8H270l8 4 10-34 10 46 8-16H400"
+                stroke="var(--line)"
+                stroke-width="2"
+              />
+              <path
+                class="ecg"
+                pathLength="400"
+                d="M0 30H70l8-6 8 6H120l8 4 10-34 10 46 8-16H200l10-8 12 8H270l8 4 10-34 10 46 8-16H400"
+                stroke="#F58220"
+                stroke-width="3"
+              />
+            </svg>
+            <div class="mt-4 grid grid-cols-4 gap-2 text-center">
+              <div class="rounded-xl bg-bg p-2">
+                <p class="text-lg font-extrabold sm:text-xl text-brand">128</p>
+                <p class="text-[11px] text-mute">OPD visits</p>
+              </div>
+              <div class="rounded-xl bg-bg p-2">
+                <p class="text-lg font-extrabold sm:text-xl text-brand">14</p>
+                <p class="text-[11px] text-mute">Admissions</p>
+              </div>
+              <div class="rounded-xl bg-bg p-2">
+                <p class="text-lg font-extrabold sm:text-xl text-brand">342</p>
+                <p class="text-[11px] text-mute">Lab tests</p>
+              </div>
+              <div class="rounded-xl bg-bg p-2">
+                <p class="text-lg font-extrabold sm:text-xl text-acc">₹4.8L</p>
+                <p class="text-[11px] text-mute">Collection</p>
+              </div>
+            </div>
+            <div id="heroChart" class="mt-5 flex h-28 items-end gap-2"></div>
+            <div class="mt-1 flex justify-between text-[11px] text-mute">
+              <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span
+              ><span>Fri</span><span>Sat</span><span>Sun</span>
+            </div>
+            <ul class="mt-4 space-y-2 text-sm">
+              <li
+                class="flex justify-between gap-2 rounded-lg border border-line p-2.5 text-xs sm:text-sm"
+              >
+                <span><b>T-041</b> OPD · General medicine</span
+                ><span class="font-bold text-brand">In consult</span>
+              </li>
+              <li
+                class="flex justify-between gap-2 rounded-lg border border-line p-2.5 text-xs sm:text-sm"
+              >
+                <span><b>T-042</b> Lab · CBC, LFT</span
+                ><span class="font-bold text-acc">Sample taken</span>
+              </li>
+              <li
+                class="flex justify-between gap-2 rounded-lg border border-line p-2.5 text-xs sm:text-sm"
+              >
+                <span><b>T-043</b> OPD · Orthopaedics</span
+                ><span class="font-bold text-mute">Waiting</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Ambulance strip -->
+        <div
+          class="relative h-20 overflow-hidden border-t border-line"
+          aria-hidden="true"
+        >
+          <div
+            class="absolute inset-x-0 bottom-3 border-t-2 border-dashed border-line"
+          ></div>
+          <div class="amb absolute bottom-3 left-0">
+            <svg width="100" height="52" viewBox="0 0 100 52">
+              <rect
+                x="2"
+                y="8"
+                width="62"
+                height="30"
+                rx="4"
+                fill="#fff"
+                stroke="#1450B8"
+                stroke-width="2"
+              />
+              <path
+                d="M64 16h18l12 12v10H64z"
+                fill="#fff"
+                stroke="#1450B8"
+                stroke-width="2"
+              />
+              <path d="M70 20h10l7 8H70z" fill="#BFD8FF" />
+              <path d="M26 14h8v6h6v8h-6v6h-8v-6h-6v-8h6z" fill="#E5322D" />
+              <rect
+                class="beacon"
+                x="28"
+                y="2"
+                width="12"
+                height="6"
+                rx="2"
+                fill="#E5322D"
+              />
+              <rect x="2" y="30" width="92" height="4" fill="#F58220" />
+              <g class="wheel">
+                <circle cx="24" cy="40" r="8" fill="#0B1B3F" />
+                <path
+                  d="M24 34v12M18 40h12"
+                  stroke="#9AA9CC"
+                  stroke-width="2"
+                />
+              </g>
+              <g class="wheel">
+                <circle cx="76" cy="40" r="8" fill="#0B1B3F" />
+                <path
+                  d="M76 34v12M70 40h12"
+                  stroke="#9AA9CC"
+                  stroke-width="2"
+                />
+              </g>
+            </svg>
+          </div>
+          <svg
+            class="absolute bottom-3 right-3"
+            width="70"
+            height="64"
+            viewBox="0 0 70 64"
+          >
+            <rect
+              x="6"
+              y="14"
+              width="58"
+              height="50"
+              rx="3"
+              fill="var(--sf)"
+              stroke="var(--brand)"
+              stroke-width="2"
+            />
+            <path
+              class="xblink"
+              d="M30 20h10v8h8v10h-8v8H30v-8h-8V28h8z"
+              fill="#E5322D"
+            />
+            <rect x="28" y="50" width="14" height="14" fill="var(--brand)" />
+          </svg>
+        </div>
+
+        <!-- Trust strip -->
+        <section class="border-y border-line bg-sf">
+          <div
+            class="mx-auto grid max-w-6xl 2xl:max-w-7xl grid-cols-2 gap-6 px-5 py-8 text-center md:grid-cols-4"
+          >
+            <div>
+              <p class="text-3xl font-extrabold text-brand">4</p>
+              <p class="text-sm text-mute">
+                Products for every kind of facility
+              </p>
+            </div>
+            <div>
+              <p class="text-3xl font-extrabold text-brand">10+</p>
+              <p class="text-sm text-mute">Modules on a single record</p>
+            </div>
+            <div>
+              <p class="text-3xl font-extrabold text-brand">&lt; 30s</p>
+              <p class="text-sm text-mute">
+                Target for OPD registration and ticket
+              </p>
+            </div>
+            <div>
+              <p class="text-3xl font-extrabold text-brand">24×7</p>
+              <p class="text-sm text-mute">Remote support desk</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="mx-auto max-w-6xl 2xl:max-w-7xl px-5 py-10 sm:py-14">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 class="text-3xl font-extrabold">
+                Built for every kind of facility
+              </h2>
+              <p class="mt-2 max-w-xl text-mute">
+                Start with one product and add departments later on the same
+                record.
+              </p>
+            </div>
+            <a href="#products" class="text-sm font-bold text-brand"
+              >View all products</a
+            >
+          </div>
+          <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <a
+              href="#products-hospital"
+              class="rounded-2xl border border-line bg-sf p-5"
+              ><p class="font-extrabold text-brand">Hospital</p>
+              <p class="mt-2 text-sm text-mute">
+                OPD to discharge, beds, billing and accounts.
+              </p></a
+            >
+            <a
+              href="#products-clinic"
+              class="rounded-2xl border border-line bg-sf p-5"
+              ><p class="font-extrabold text-brand">Clinic</p>
+              <p class="mt-2 text-sm text-mute">
+                Appointments, consultations and fast billing.
+              </p></a
+            >
+            <a
+              href="#products-lab"
+              class="rounded-2xl border border-line bg-sf p-5"
+              ><p class="font-extrabold text-brand">Laboratory</p>
+              <p class="mt-2 text-sm text-mute">
+                Sample to verified report, sent on WhatsApp.
+              </p></a
+            >
+            <a
+              href="#products-pharmacy"
+              class="rounded-2xl border border-line bg-sf p-5"
+              ><p class="font-extrabold text-brand">Pharmacy</p>
+              <p class="mt-2 text-sm text-mute">
+                Batches, expiry and purchase in one place.
+              </p></a
+            >
+          </div>
+        </section>
+        <!-- Facility slider -->
+        <section class="border-y border-line bg-sf">
+          <div class="mx-auto max-w-6xl 2xl:max-w-7xl px-5 py-10 sm:py-14">
+            <div class="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <h2 class="text-3xl font-extrabold">
+                  From clinics to hospital chains
+                </h2>
+                <p class="mt-2 max-w-xl text-mute">
+                  See how different kinds of healthcare facilities put the
+                  system to work.
+                </p>
+              </div>
+              <div class="flex gap-2">
+                <button
+                  id="sPrev"
+                  aria-label="Previous facility"
+                  class="h-10 w-10 rounded-full border border-line bg-bg text-lg font-bold"
+                >
+                  &lsaquo;</button
+                ><button
+                  id="sNext"
+                  aria-label="Next facility"
+                  class="h-10 w-10 rounded-full border border-line bg-bg text-lg font-bold"
+                >
+                  &rsaquo;
+                </button>
+              </div>
+            </div>
+            <div
+              id="slider"
+              class="snap mt-8 flex gap-4 overflow-x-auto pb-2"
+              tabindex="0"
+              aria-label="Facility types"
+            ></div>
+            <div id="sDots" class="mt-4 flex justify-center gap-2"></div>
+          </div>
+        </section>
+        <!-- One record + workflow -->
+        <section class="border-y border-line bg-sf">
+          <div class="mx-auto max-w-6xl 2xl:max-w-7xl px-5 py-12 sm:py-16">
+            <h2 class="text-3xl font-extrabold">
+              Register a patient once. Every department sees it.
+            </h2>
+            <div
+              id="flowChips"
+              class="mt-6 flex flex-wrap gap-2 text-sm font-bold"
+            >
+              <span class="rounded-full bg-deep px-4 py-2 text-white"
+                >One patient ID</span
+              >
+              <span class="rounded-full border border-line bg-bg px-4 py-2"
+                >OPD</span
+              ><span class="rounded-full border border-line bg-bg px-4 py-2"
+                >IPD</span
+              ><span class="rounded-full border border-line bg-bg px-4 py-2"
+                >Lab</span
+              ><span class="rounded-full border border-line bg-bg px-4 py-2"
+                >Radiology</span
+              ><span class="rounded-full border border-line bg-bg px-4 py-2"
+                >Pharmacy</span
+              ><span class="rounded-full border border-line bg-bg px-4 py-2"
+                >Billing</span
+              ><span class="rounded-full border border-line bg-bg px-4 py-2"
+                >Accounts</span
+              ><span class="rounded-full border border-line bg-bg px-4 py-2"
+                >HR</span
+              >
+            </div>
+            <ol class="mt-8 grid gap-4 md:grid-cols-4">
+              <li class="rounded-xl border border-line bg-bg p-5">
+                <span
+                  class="grid h-8 w-8 place-items-center rounded-full bg-acc font-bold text-[#1A0E00]"
+                  >1</span
+                >
+                <p class="mt-3 font-bold">Register once</p>
+                <p class="mt-1 text-sm text-mute">
+                  Details are entered at the counter and become the one record
+                  every department uses.
+                </p>
+              </li>
+              <li class="rounded-xl border border-line bg-bg p-5">
+                <span
+                  class="grid h-8 w-8 place-items-center rounded-full bg-acc font-bold text-[#1A0E00]"
+                  >2</span
+                >
+                <p class="mt-3 font-bold">Care and orders</p>
+                <p class="mt-1 text-sm text-mute">
+                  Consults, lab, radiology and pharmacy orders move on that
+                  record with no retyping.
+                </p>
+              </li>
+              <li class="rounded-xl border border-line bg-bg p-5">
+                <span
+                  class="grid h-8 w-8 place-items-center rounded-full bg-acc font-bold text-[#1A0E00]"
+                  >3</span
+                >
+                <p class="mt-3 font-bold">Bill as you go</p>
+                <p class="mt-1 text-sm text-mute">
+                  Charges post as services happen. Deposits, credit and
+                  insurance stay on one bill.
+                </p>
+              </li>
+              <li class="rounded-xl border border-line bg-bg p-5">
+                <span
+                  class="grid h-8 w-8 place-items-center rounded-full bg-acc font-bold text-[#1A0E00]"
+                  >4</span
+                >
+                <p class="mt-3 font-bold">Close the day</p>
+                <p class="mt-1 text-sm text-mute">
+                  Collection posts to accounts, and attendance sits beside
+                  finance, so the day ends reconciled.
+                </p>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- Why / leakage -->
+        <section class="border-y border-line bg-sf">
+          <div
+            class="mx-auto grid max-w-6xl 2xl:max-w-7xl gap-5 px-5 py-12 sm:py-16 md:grid-cols-3"
+          >
+            <div class="rounded-2xl border border-line bg-bg p-6">
+              <h3 class="text-lg font-extrabold">Stop revenue leakage</h3>
+              <ul class="mt-3 space-y-2 text-sm text-mute">
+                <li>✓ Lab and pharmacy release only after billing clearance</li>
+                <li>
+                  ✓ Daily bed, nursing and doctor-visit charges accrue
+                  automatically
+                </li>
+                <li>✓ Doctor share calculated for OPD, OT and reporting</li>
+                <li>✓ Deposit and credit limits tracked per patient</li>
+              </ul>
+            </div>
+            <div class="rounded-2xl border border-line bg-bg p-6">
+              <h3 class="text-lg font-extrabold">
+                Lab reports without retyping
+              </h3>
+              <ul class="mt-3 space-y-2 text-sm text-mute">
+                <li>✓ Direct analyzer link for results</li>
+                <li>✓ Barcode tracking from collection to sign-off</li>
+                <li>✓ Auto-verification and error checks</li>
+                <li>✓ QR-verified reports sent on WhatsApp, SMS and email</li>
+              </ul>
+            </div>
+            <div class="rounded-2xl border border-line bg-bg p-6">
+              <h3 class="text-lg font-extrabold">Fast on a local network</h3>
+              <ul class="mt-3 space-y-2 text-sm text-mute">
+                <li>✓ Billing and printing keep working without internet</li>
+                <li>✓ Encrypted cloud backup and owner mobile access</li>
+                <li>
+                  ✓ Role-based access and audit trail on edits and refunds
+                </li>
+                <li>✓ Setup, staff training and support through go-live</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="mx-auto max-w-6xl 2xl:max-w-7xl px-5 py-10 sm:py-14">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 class="text-3xl font-extrabold">
+                33 modules, from registration to analytics
+              </h2>
+              <p class="mt-2 max-w-xl text-mute">
+                Clinical, finance, admin and analytics modules that share one
+                patient record.
+              </p>
+            </div>
+            <a href="#modules" class="text-sm font-bold text-brand"
+              >See all modules</a
+            >
+          </div>
+          <div
+            id="homeMods"
+            class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+          ></div>
+        </section>
+        <section class="border-y border-line bg-sf">
+          <div
+            class="mx-auto grid max-w-6xl 2xl:max-w-7xl items-center gap-8 px-5 py-10 sm:py-14 lg:grid-cols-2"
+          >
+            <div>
+              <h2 class="text-3xl font-extrabold">
+                See performance, not just records
+              </h2>
+              <ul class="mt-4 space-y-2 text-sm text-mute">
+                <li>✓ Doctor performance and revenue share</li>
+                <li>✓ Department revenue and bed occupancy</li>
+                <li>✓ Lab turnaround and discharge delays</li>
+                <li>✓ Inventory, expiry and day book reports</li>
+              </ul>
+              <a
+                href="#analytics"
+                class="mt-5 inline-block rounded-lg bg-deep px-5 py-3 text-sm font-bold text-white"
+                >Explore analytics</a
+              >
+            </div>
+            <div class="rounded-2xl border border-line bg-bg p-5">
+              <p class="font-bold">Revenue per month (₹ lakh)</p>
+              <div id="homeChart" class="mt-4 flex h-40 items-end gap-3"></div>
+            </div>
+          </div>
+        </section>
+        <section class="mx-auto max-w-6xl 2xl:max-w-7xl px-5 py-10 sm:py-14">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 class="text-3xl font-extrabold">Plans that grow with you</h2>
+              <p class="mt-2 text-mute">Sample prices, excluding tax.</p>
+            </div>
+            <a href="#pricing" class="text-sm font-bold text-brand"
+              >Compare plans</a
+            >
+          </div>
+          <div class="mt-8 grid gap-4 md:grid-cols-3">
+            <div class="rounded-2xl border border-line bg-sf p-6">
+              <p class="font-extrabold">Basic Clinic</p>
+              <p class="mt-2 text-3xl font-extrabold">
+                ₹2,999<span class="text-sm font-normal text-mute"> /month</span>
+              </p>
+              <p class="mt-2 text-sm text-mute">
+                Small clinics and solo practitioners.
+              </p>
+            </div>
+            <div class="relative rounded-2xl border-2 border-acc bg-sf p-6">
+              <span
+                class="absolute -top-3 left-6 rounded-full bg-acc px-3 py-1 text-xs font-bold text-[#1A0E00]"
+                >Most popular</span
+              >
+              <p class="font-extrabold">Professional</p>
+              <p class="mt-2 text-3xl font-extrabold">
+                ₹7,999<span class="text-sm font-normal text-mute"> /month</span>
+              </p>
+              <p class="mt-2 text-sm text-mute">
+                Growing multispecialty hospitals.
+              </p>
+            </div>
+            <div class="rounded-2xl bg-deep p-6 text-white">
+              <p class="font-extrabold">Custom Enterprise</p>
+              <p class="mt-2 text-3xl font-extrabold">Custom</p>
+              <p class="mt-2 text-sm opacity-85">Large hospital chains.</p>
+            </div>
+          </div>
+        </section>
+        <section class="bg-deep text-white">
+          <div
+            class="mx-auto flex max-w-6xl 2xl:max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-10"
+          >
+            <p class="text-2xl font-extrabold">
+              See it running at your facility
+            </p>
+            <a
+              href="#contact"
+              class="rounded-lg bg-acc px-6 py-3 text-sm font-bold text-[#1A0E00]"
+              >Book a free demo</a
+            >
+          </div>
+        </section>
+      </div>
+      <div data-page="about">
+        <!-- About -->
+        <section class="mx-auto max-w-6xl 2xl:max-w-7xl px-5 py-12 sm:py-16">
+          <div class="grid gap-10 lg:grid-cols-2">
+            <div>
+              <div class="flex items-center gap-3">
+                <img
+                  src="assets/logo.jpg"
+                  alt="Ridhi Sidhi Software logo"
+                  class="h-14 w-14 rounded-full object-cover"
+                />
+                <p class="font-extrabold text-brand">
+                  Ridhi Sidhi <span class="text-acc">Software</span>
+                </p>
+              </div>
+              <h2 class="mt-5 text-3xl font-extrabold">
+                Healthcare software built around how labs and hospitals really
+                work
+              </h2>
+              <p class="mt-4 text-mute">
+                Ridhi Sidhi Software makes hospital, clinic and laboratory
+                management software. Our goal is simple: fast, accurate reports
+                and a smooth day for the people running the facility.
+              </p>
+              <p class="mt-3 text-mute">
+                We cover the whole journey from patient registration to the
+                verified report in the patient’s hand. That includes billing,
+                analyzer integration, QR-verified reports and delivery on
+                WhatsApp, SMS and email. For labs buying equipment, we also
+                offer software bundles with analyzers such as the MaxCOUNT
+                3-part hematology analyzer.
+              </p>
+              <p class="mt-3 text-mute">
+                Every setup is branded with your own logo, packages and
+                follow-up messages, so patients see your name, backed by our
+                technology.
+              </p>
+              <div class="mt-6 grid gap-3 sm:grid-cols-3">
+                <div class="rounded-xl border border-line bg-sf p-4">
+                  <p class="font-extrabold text-brand">Our mission</p>
+                  <p class="mt-1 text-sm text-mute">
+                    Give every lab, clinic and hospital the tools for accurate,
+                    trusted reporting.
+                  </p>
+                </div>
+                <div class="rounded-xl border border-line bg-sf p-4">
+                  <p class="font-extrabold text-brand">Our vision</p>
+                  <p class="mt-1 text-sm text-mute">
+                    A complete healthcare solution that any facility can run
+                    with confidence.
+                  </p>
+                </div>
+                <div class="rounded-xl border border-line bg-sf p-4">
+                  <p class="font-extrabold text-brand">Our promise</p>
+                  <p class="mt-1 text-sm text-mute">
+                    More accuracy, more speed and more trust, with fast reports
+                    and happy patients.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="rounded-2xl border border-line bg-sf p-6">
+              <h3 class="text-lg font-extrabold">What we build and support</h3>
+              <ul class="mt-4 grid gap-3 text-sm sm:grid-cols-2">
+                <li class="rounded-xl bg-bg p-4">
+                  <b>Hospital HIMS</b><br /><span class="text-mute"
+                    >OPD, IPD, billing, pharmacy and accounts on one
+                    record.</span
+                  >
+                </li>
+                <li class="rounded-xl bg-bg p-4">
+                  <b>Pathology management</b><br /><span class="text-mute"
+                    >Sample to report, with barcode tracking and
+                    auto-verification.</span
+                  >
+                </li>
+                <li class="rounded-xl bg-bg p-4">
+                  <b>Diagnostic management</b><br /><span class="text-mute"
+                    >Radiology, packages and collection centres.</span
+                  >
+                </li>
+                <li class="rounded-xl bg-bg p-4">
+                  <b>Analyzer integration</b><br /><span class="text-mute"
+                    >Direct machine link for faster, error-free results.</span
+                  >
+                </li>
+                <li class="rounded-xl bg-bg p-4">
+                  <b>Web applications</b><br /><span class="text-mute"
+                    >Patient and doctor portals, custom to your needs.</span
+                  >
+                </li>
+                <li class="rounded-xl bg-bg p-4">
+                  <b>Digital reports</b><br /><span class="text-mute"
+                    >QR-verified, tamper-proof reports on WhatsApp, SMS and
+                    email.</span
+                  >
+                </li>
+              </ul>
+              <div
+                class="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-deep p-4 text-sm text-white"
+              >
+                <span>Smart solutions. Better healthcare.</span>
+                <a
+                  href="#contact"
+                  class="rounded-lg bg-acc px-4 py-2 font-bold text-[#1A0E00]"
+                  >Talk to our team</a
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div data-page="why-us">
+        <!-- Comparison -->
+        <section class="mx-auto max-w-6xl 2xl:max-w-7xl px-5 py-12 sm:py-16">
+          <h2 id="whySec" class="text-3xl font-extrabold">
+            Why facilities choose one platform over many tools
+          </h2>
+          <div class="mt-8 overflow-x-auto rounded-2xl border border-line">
+            <table class="w-full min-w-[640px] text-left text-sm">
+              <thead class="bg-deep text-white">
+                <tr>
+                  <th class="p-4">Need</th>
+                  <th class="p-4">Separate tools</th>
+                  <th class="p-4">Ridhi Sidhi HMS</th>
+                </tr>
+              </thead>
+              <tbody class="bg-sf" id="cmp"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+      <div data-page="products">
+        <!-- Products -->
+        <section class="mx-auto max-w-6xl 2xl:max-w-7xl px-5 py-12 sm:py-16">
+          <h2 class="text-3xl font-extrabold">
+            A system built for your kind of facility
+          </h2>
+          <p class="mt-2 max-w-xl text-mute">
+            Every product runs on the same platform. Start with one and add
+            departments later without moving data.
+          </p>
+          <div
+            role="tablist"
+            id="pTabs"
+            class="mt-7 inline-flex flex-wrap rounded-xl border border-line bg-sf p-1"
+          ></div>
+          <div
+            class="mt-6 grid gap-6 rounded-2xl border border-line bg-sf p-6 lg:grid-cols-2"
+          >
+            <div>
+              <h3 id="pTitle" class="text-2xl font-extrabold"></h3>
+              <p id="pText" class="mt-3 text-mute"></p>
+              <ul id="pList" class="mt-4 space-y-2 text-sm"></ul>
+              <a
+                href="#contact"
+                class="mt-6 inline-block rounded-lg bg-deep px-5 py-3 text-sm font-bold text-white"
+                >Book a demo</a
+              >
+            </div>
+            <div class="rounded-xl bg-bg p-4">
+              <div
+                id="pKpi"
+                class="grid grid-cols-2 gap-3 sm:grid-cols-4"
+              ></div>
+              <ul id="pRows" class="mt-4 space-y-2 text-sm"></ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Roles -->
+        <section class="mx-auto max-w-6xl 2xl:max-w-7xl px-5 py-12 sm:py-16">
+          <h2 class="text-3xl font-extrabold">
+            Each person sees the screen their job needs
+          </h2>
+          <p class="mt-2 max-w-xl text-mute">
+            Role-based menus and dashboards keep the cashier, the nurse and the
+            owner focused on their own work.
+          </p>
+          <div id="rTabs" class="mt-7 flex flex-wrap gap-2 text-sm"></div>
+          <ul id="rList" class="mt-5 grid gap-3 sm:grid-cols-3"></ul>
+        </section>
+      </div>
+      <div data-page="modules">
+        <!-- Modules -->
+        <section class="mx-auto max-w-6xl 2xl:max-w-7xl px-5 py-12 sm:py-16">
+          <h2 class="text-3xl font-extrabold">
+            Everything you need to run your hospital
+          </h2>
+          <p class="mt-2 max-w-xl text-mute">
+            Everything from registration to analytics. Select a category to see
+            the modules.
+          </p>
+          <div
+            role="tablist"
+            class="mt-7 inline-flex max-w-full flex-wrap rounded-xl border border-line bg-sf p-1"
+            id="tabs"
+          ></div>
+          <div
+            id="modGrid"
+            class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+          ></div>
+        </section>
+      </div>
+      <div data-page="analytics">
+        <!-- Analytics -->
+        <section class="border-y border-line bg-sf">
+          <div class="mx-auto max-w-6xl 2xl:max-w-7xl px-5 py-12 sm:py-16">
+            <h2 class="text-3xl font-extrabold">
+              Reports and analytics that show performance
+            </h2>
+            <p class="mt-2 max-w-xl text-mute">
+              Switch the metric to see how the dashboards read. Every report
+              exports to PDF or Excel.
+            </p>
+            <div class="mt-8 grid gap-6 lg:grid-cols-3">
+              <div
+                class="rounded-2xl border border-line bg-bg p-6 lg:col-span-2"
+              >
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <p id="anTitle" class="font-bold"></p>
+                  <div id="anBtns" class="flex flex-wrap gap-2 text-sm"></div>
+                </div>
+                <div id="anChart" class="mt-6 flex h-52 items-end gap-3"></div>
+                <div
+                  id="anLabels"
+                  class="mt-2 flex gap-3 text-xs text-mute"
+                ></div>
+              </div>
+              <ul class="space-y-3 text-sm">
+                <li
+                  class="rounded-xl bg-[#07142E] p-4 text-white"
+                  aria-label="Patient monitor preview"
+                >
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="opacity-70">ICU monitor · Bed 03</span
+                    ><span
+                      class="flex items-center gap-1 font-bold text-[#3DDC84]"
+                      ><span
+                        class="pulse h-2 w-2 rounded-full bg-[#3DDC84]"
+                      ></span
+                      >Stable</span
+                    >
+                  </div>
+                  <div class="mt-2 flex items-end gap-5">
+                    <div>
+                      <p
+                        id="bpm"
+                        class="text-4xl font-extrabold leading-none text-[#3DDC84]"
+                      >
+                        76
+                      </p>
+                      <p class="text-[11px] opacity-70">BPM</p>
+                    </div>
+                    <div>
+                      <p id="spo" class="text-xl font-bold text-[#6EA3FF]">
+                        98%
+                      </p>
+                      <p class="text-[11px] opacity-70">SpO₂</p>
+                    </div>
+                    <div>
+                      <p class="text-xl font-bold text-[#FFB066]">118/76</p>
+                      <p class="text-[11px] opacity-70">BP</p>
+                    </div>
+                  </div>
+                  <svg
+                    viewBox="0 0 400 60"
+                    class="mt-2 h-12 w-full"
+                    fill="none"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M0 30H70l8-6 8 6H120l8 4 10-34 10 46 8-16H200l10-8 12 8H270l8 4 10-34 10 46 8-16H400"
+                      stroke="#1D3A6B"
+                      stroke-width="2"
+                    />
+                    <path
+                      class="ecg"
+                      pathLength="400"
+                      d="M0 30H70l8-6 8 6H120l8 4 10-34 10 46 8-16H200l10-8 12 8H270l8 4 10-34 10 46 8-16H400"
+                      stroke="#3DDC84"
+                      stroke-width="3"
+                    />
+                  </svg>
+                </li>
+                <li class="rounded-xl border border-line bg-bg p-4">
+                  <b>Doctor performance</b><br /><span class="text-mute"
+                    >Patients seen, consult time, revenue and share per
+                    doctor.</span
+                  >
+                </li>
+                <li class="rounded-xl border border-line bg-bg p-4">
+                  <b>Department revenue</b><br /><span class="text-mute"
+                    >OPD, IPD, lab, pharmacy and radiology side by side.</span
+                  >
+                </li>
+                <li class="rounded-xl border border-line bg-bg p-4">
+                  <b>Turnaround time</b><br /><span class="text-mute"
+                    >Lab and discharge delays flagged early.</span
+                  >
+                </li>
+                <li class="rounded-xl border border-line bg-bg p-4">
+                  <b>Inventory and expiry</b><br /><span class="text-mute"
+                    >Fast movers, dead stock and near-expiry batches.</span
+                  >
+                </li>
+                <li class="rounded-xl border border-line bg-bg p-4">
+                  <b>Day book and audit</b><br /><span class="text-mute"
+                    >End-of-day, ledgers, trial balance and edit logs.</span
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div data-page="pricing">
+        <!-- Pricing -->
+        <section class="border-y border-line bg-sf">
+          <div class="mx-auto max-w-6xl 2xl:max-w-7xl px-5 py-12 sm:py-16">
+            <div class="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <h2 class="text-3xl font-extrabold">
+                  Pricing that grows with your hospital
+                </h2>
+                <p class="mt-2 text-mute">
+                  Sample prices in ₹, excluding tax. Final quote depends on
+                  beds, users and modules.
+                </p>
+              </div>
+              <div
+                class="inline-flex rounded-xl border border-line bg-bg p-1 text-sm font-bold"
+                id="billing"
+              >
+                <button data-b="m" class="rounded-lg px-4 py-2">Monthly</button
+                ><button data-b="y" class="rounded-lg px-4 py-2">
+                  Yearly · save 20%
+                </button>
+              </div>
+            </div>
+            <div class="mt-8 grid gap-5 lg:grid-cols-3">
+              <article
+                class="flex flex-col rounded-2xl border border-line bg-bg p-6"
+              >
+                <h3 class="text-lg font-extrabold">Basic Clinic</h3>
+                <p class="mt-1 text-sm text-mute">
+                  For single-doctor clinics, small labs and pharmacies.
+                </p>
+                <p class="mt-5">
+                  <span
+                    class="price text-4xl font-extrabold"
+                    data-m="2999"
+                    data-y="2399"
+                  ></span
+                  ><span class="text-sm text-mute"> /month</span>
+                </p>
+                <ul class="mt-5 flex-1 space-y-2 text-sm">
+                  <li>✓ OPD, appointments and prescriptions</li>
+                  <li>✓ Billing and receipts</li>
+                  <li>✓ Basic lab and pharmacy</li>
+                  <li>✓ Accounts and attendance basics</li>
+                  <li>✓ Up to 5 users, 1 branch</li>
+                  <li>✓ WhatsApp and SMS reports</li>
+                </ul>
+                <a
+                  href="#contact"
+                  class="mt-6 rounded-lg border border-line bg-sf py-3 text-center text-sm font-bold"
+                  >Start with Basic</a
+                >
+              </article>
+              <article
+                class="relative flex flex-col rounded-2xl border-2 border-acc bg-bg p-6"
+              >
+                <span
+                  class="absolute -top-3 left-6 rounded-full bg-acc px-3 py-1 text-xs font-bold text-[#1A0E00]"
+                  >Most hospitals pick this</span
+                >
+                <h3 class="text-lg font-extrabold">Professional</h3>
+                <p class="mt-1 text-sm text-mute">
+                  For nursing homes and multi-specialty hospitals.
+                </p>
+                <p class="mt-5">
+                  <span
+                    class="price text-4xl font-extrabold"
+                    data-m="7999"
+                    data-y="6399"
+                  ></span
+                  ><span class="text-sm text-mute"> /month</span>
+                </p>
+                <ul class="mt-5 flex-1 space-y-2 text-sm">
+                  <li>✓ Everything in Basic</li>
+                  <li>✓ IPD, bed board, OT and nursing station</li>
+                  <li>✓ Analyzer link and QR-verified reports</li>
+                  <li>✓ Insurance, TPA and full accounts</li>
+                  <li>✓ Purchase, store and expiry alerts</li>
+                  <li>✓ Doctor and patient portals</li>
+                  <li>✓ Analytics dashboards, 25 users, 3 branches</li>
+                </ul>
+                <a
+                  href="#contact"
+                  class="mt-6 rounded-lg bg-acc py-3 text-center text-sm font-bold text-[#1A0E00]"
+                  >Book a demo</a
+                >
+              </article>
+              <article
+                class="flex flex-col rounded-2xl border border-line bg-deep p-6 text-white"
+              >
+                <h3 class="text-lg font-extrabold">Custom Enterprise</h3>
+                <p class="mt-1 text-sm opacity-80">
+                  For hospital chains and large projects.
+                </p>
+                <p class="mt-5">
+                  <span class="text-4xl font-extrabold">Custom</span>
+                </p>
+                <ul class="mt-5 flex-1 space-y-2 text-sm">
+                  <li>✓ Everything in Professional</li>
+                  <li>✓ Unlimited users and branches</li>
+                  <li>✓ Custom branding, packages and workflows</li>
+                  <li>✓ Print, report and form designer</li>
+                  <li>✓ HL7, ERP and government-scheme integrations</li>
+                  <li>✓ Group-level analytics and audit logs</li>
+                  <li>✓ On-premise or private cloud, dedicated manager</li>
+                </ul>
+                <a
+                  href="#contact"
+                  class="mt-6 rounded-lg bg-white py-3 text-center text-sm font-bold text-[#0B2E78]"
+                  >Talk to sales</a
+                >
+              </article>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div data-page="contact">
+        <section
+          class="relative overflow-hidden text-white"
+          style="background: linear-gradient(135deg, #0b2e78, #1450b8)"
+        >
+          <svg
+            class="pointer-events-none absolute inset-x-0 bottom-6 w-full opacity-15"
+            viewBox="0 0 1200 60"
+            preserveAspectRatio="none"
+            fill="none"
+            stroke="#fff"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path
+              d="M0 30h300l12-8 12 8h120l10 6 14-40 14 52 10-18h240l12-10 14 10h160l10 6 14-40 14 52 10-18h226"
+            />
+          </svg>
+          <div
+            class="relative mx-auto grid max-w-6xl 2xl:max-w-7xl items-center gap-10 px-5 py-12 sm:py-16 lg:grid-cols-2"
+          >
+            <div>
+              <span
+                class="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/10 px-3 py-1.5 font-mono text-xs font-bold"
+                ><svg
+                  viewBox="0 0 24 24"
+                  width="14"
+                  height="14"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="5" y="3" width="14" height="18" rx="2" />
+                  <path d="M9 8h2M13 8h2M9 12h2M13 12h2M10 21v-4h4v4" />
+                </svg>
+                Ridhi Sidhi Software &middot; Contact &amp; Office</span
+              >
+              <h1
+                class="mt-5 text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl"
+              >
+                Our <span class="text-acc">Office</span> &amp; Contact Details
+              </h1>
+              <p class="mt-5 max-w-xl text-white/90">
+                Ridhi Sidhi Software builds hospital, clinic and laboratory
+                management software. Get in touch for a demo, a setup
+                consultation or hands-on training for your team.
+              </p>
+              <div class="mt-7 flex flex-wrap gap-3">
+                <a
+                  href="tel:+919782999690"
+                  class="inline-flex items-center gap-2 rounded-lg bg-acc px-5 py-3 text-sm font-bold text-[#1A0E00]"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"
+                    />
+                  </svg>
+                  Schedule a Demo</a
+                >
+                <a
+                  href="https://wa.me/919782999690"
+                  target="_blank"
+                  rel="noopener"
+                  class="inline-flex items-center gap-2 rounded-lg border border-white/40 px-5 py-3 text-sm font-bold"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.2A8 8 0 1 1 21 12z"
+                    />
+                  </svg>
+                  WhatsApp Support</a
+                >
+                <a
+                  href="mailto:info@ridhisidhisoftware.com"
+                  class="inline-flex items-center gap-2 rounded-lg border border-white/40 px-5 py-3 text-sm font-bold"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <path d="M3 7l9 6 9-6" />
+                  </svg>
+                  Email Us</a
+                >
+              </div>
+            </div>
+            <div
+              class="rounded-2xl border border-white/20 bg-white/10 p-6 backdrop-blur"
+            >
+              <p
+                class="border-b border-white/20 pb-3 font-mono text-xs font-bold uppercase tracking-widest"
+              >
+                <span
+                  class="mr-2 inline-block h-2 w-2 rounded-full bg-[#3DDC84]"
+                ></span
+                >Ridhi Sidhi Software
+              </p>
+              <ul class="mt-4 space-y-4">
+                <li class="flex items-center gap-3">
+                  <span
+                    class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white/15"
+                    ><svg
+                      viewBox="0 0 24 24"
+                      width="18"
+                      height="18"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"
+                      />
+                      <circle cx="12" cy="10" r="2.5" /></svg></span
+                  ><span class="text-sm"
+                    ><b id="oAddrH"></b> &middot; Office &amp; support hub</span
+                  >
+                </li>
+                <li class="flex items-center gap-3">
+                  <span
+                    class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white/15"
+                    ><svg
+                      viewBox="0 0 24 24"
+                      width="18"
+                      height="18"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <circle cx="12" cy="12" r="9" />
+                      <path d="M12 7v5l3 2" /></svg></span
+                  ><span class="text-sm"
+                    ><b>Working hours</b> &middot; <span id="oHoursH"></span
+                  ></span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <span
+                    class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white/15"
+                    ><svg
+                      viewBox="0 0 24 24"
+                      width="18"
+                      height="18"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <rect x="3" y="4" width="18" height="12" rx="2" />
+                      <path d="M8 20h8M12 16v4" /></svg></span
+                  ><span class="text-sm"
+                    ><b>Live demos</b> for hospital &amp; lab teams</span
+                  >
+                </li>
+                <li class="flex items-center gap-3">
+                  <span
+                    class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white/15"
+                    ><svg
+                      viewBox="0 0 24 24"
+                      width="18"
+                      height="18"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M4 14v-2a8 8 0 0 1 16 0v2" />
+                      <rect x="3" y="14" width="4" height="6" rx="1.5" />
+                      <rect x="17" y="14" width="4" height="6" rx="1.5" />
+                      <path d="M19 20a4 4 0 0 1-4 2h-2" /></svg></span
+                  ><span class="text-sm"
+                    ><b>Direct helpline:</b> +91 9782999690 / 9887953751</span
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="mx-auto max-w-6xl 2xl:max-w-7xl px-5 py-12 sm:py-16">
+          <div class="grid gap-6 lg:grid-cols-2">
+            <div class="rounded-2xl border border-line bg-sf p-6 sm:p-8">
+              <div class="flex items-center gap-4">
+                <span
+                  class="grid h-12 w-12 place-items-center rounded-xl bg-[#E3F0FF] text-brand"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    width="24"
+                    height="24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="5" y="3" width="14" height="18" rx="2" />
+                    <path d="M9 8h2M13 8h2M9 12h2M13 12h2M10 21v-4h4v4" /></svg
+                ></span>
+                <div>
+                  <h2 class="text-xl font-extrabold">Ridhi Sidhi Software</h2>
+                  <p class="text-sm text-mute">
+                    Hospital, clinic &amp; lab management software
+                  </p>
+                </div>
+              </div>
+              <div
+                class="mt-6 grid gap-6 border-t border-line pt-6 sm:grid-cols-2"
+              >
+                <div class="flex gap-3">
+                  <span
+                    class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#E3F0FF] text-brand"
+                    ><svg
+                      viewBox="0 0 24 24"
+                      width="20"
+                      height="20"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"
+                      />
+                      <circle cx="12" cy="10" r="2.5" /></svg
+                  ></span>
+                  <div class="min-w-0">
+                    <p
+                      class="font-mono text-[11px] font-medium uppercase tracking-wider text-mute"
+                    >
+                      Location &amp; address
+                    </p>
+                    <p class="mt-0.5 break-words font-bold">
+                      <span id="oAddr"></span>
+                    </p>
+                    <p class="mt-0.5 text-xs text-mute">
+                      Meet our team in person or online
+                    </p>
+                  </div>
+                </div>
+                <div class="flex gap-3">
+                  <span
+                    class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#E3F0FF] text-brand"
+                    ><svg
+                      viewBox="0 0 24 24"
+                      width="20"
+                      height="20"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <circle cx="12" cy="12" r="9" />
+                      <path d="M12 7v5l3 2" /></svg
+                  ></span>
+                  <div class="min-w-0">
+                    <p
+                      class="font-mono text-[11px] font-medium uppercase tracking-wider text-mute"
+                    >
+                      Office working hours
+                    </p>
+                    <p class="mt-0.5 break-words font-bold">
+                      <span id="oHours"></span>
+                    </p>
+                    <p class="mt-0.5 text-xs text-mute">
+                      Timings confirmed when you book
+                    </p>
+                  </div>
+                </div>
+                <div class="flex gap-3">
+                  <span
+                    class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#E3F0FF] text-brand"
+                    ><svg
+                      viewBox="0 0 24 24"
+                      width="20"
+                      height="20"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"
+                      /></svg
+                  ></span>
+                  <div class="min-w-0">
+                    <p
+                      class="font-mono text-[11px] font-medium uppercase tracking-wider text-mute"
+                    >
+                      Sales &amp; demos
+                    </p>
+                    <p class="mt-0.5 break-words font-bold">
+                      <a href="tel:+919782999690" class="text-brand"
+                        >+91 9782999690</a
+                      >
+                    </p>
+                    <p class="mt-0.5 text-xs text-mute">
+                      New setups, demos and pricing
+                    </p>
+                  </div>
+                </div>
+                <div class="flex gap-3">
+                  <span
+                    class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#E3F0FF] text-brand"
+                    ><svg
+                      viewBox="0 0 24 24"
+                      width="20"
+                      height="20"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M4 14v-2a8 8 0 0 1 16 0v2" />
+                      <rect x="3" y="14" width="4" height="6" rx="1.5" />
+                      <rect x="17" y="14" width="4" height="6" rx="1.5" />
+                      <path d="M19 20a4 4 0 0 1-4 2h-2" /></svg
+                  ></span>
+                  <div class="min-w-0">
+                    <p
+                      class="font-mono text-[11px] font-medium uppercase tracking-wider text-mute"
+                    >
+                      Technical support desk
+                    </p>
+                    <p class="mt-0.5 break-words font-bold">
+                      <a href="tel:+919887953751" class="text-brand"
+                        >+91 9887953751</a
+                      >
+                    </p>
+                    <p class="mt-0.5 text-xs text-mute">
+                      Questions and existing installations
+                    </p>
+                  </div>
+                </div>
+                <div class="flex gap-3">
+                  <span
+                    class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#E3F0FF] text-brand"
+                    ><svg
+                      viewBox="0 0 24 24"
+                      width="20"
+                      height="20"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.2A8 8 0 1 1 21 12z"
+                      /></svg
+                  ></span>
+                  <div class="min-w-0">
+                    <p
+                      class="font-mono text-[11px] font-medium uppercase tracking-wider text-mute"
+                    >
+                      WhatsApp channel
+                    </p>
+                    <p class="mt-0.5 break-words font-bold">
+                      <a
+                        href="https://wa.me/919782999690"
+                        target="_blank"
+                        rel="noopener"
+                        class="text-brand"
+                        >+91 9782999690</a
+                      >
+                    </p>
+                    <p class="mt-0.5 text-xs text-mute">
+                      Direct text &amp; document line
+                    </p>
+                  </div>
+                </div>
+                <div class="flex gap-3">
+                  <span
+                    class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#E3F0FF] text-brand"
+                    ><svg
+                      viewBox="0 0 24 24"
+                      width="20"
+                      height="20"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <rect x="3" y="5" width="18" height="14" rx="2" />
+                      <path d="M3 7l9 6 9-6" /></svg
+                  ></span>
+                  <div class="min-w-0">
+                    <p
+                      class="font-mono text-[11px] font-medium uppercase tracking-wider text-mute"
+                    >
+                      Official email
+                    </p>
+                    <p class="mt-0.5 break-words font-bold">
+                      <a
+                        href="mailto:info@ridhisidhisoftware.com"
+                        class="text-brand"
+                        >info@ridhisidhisoftware.com</a
+                      >
+                    </p>
+                    <p class="mt-0.5 text-xs text-mute">Write to us any time</p>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-7 flex flex-wrap gap-3">
+                <a
+                  href="tel:+919782999690"
+                  class="inline-flex items-center gap-2 rounded-lg bg-deep px-5 py-3 text-sm font-bold text-white"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="4" y="5" width="16" height="15" rx="2" />
+                    <path d="M8 3v4M16 3v4M4 10h16" />
+                  </svg>
+                  Book Meeting</a
+                ><a
+                  href="https://www.ridhisidhisoftware.com"
+                  target="_blank"
+                  rel="noopener"
+                  class="inline-flex items-center gap-2 rounded-lg border border-line bg-bg px-5 py-3 text-sm font-bold"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
+                  </svg>
+                  ridhisidhisoftware.com</a
+                >
+              </div>
+            </div>
+            <div class="overflow-hidden rounded-2xl border border-line bg-sf">
+              <div class="relative">
+                <svg
+                  viewBox="0 0 400 260"
+                  class="block h-64 w-full"
+                  preserveAspectRatio="xMidYMid slice"
+                  role="img"
+                  aria-label="Map preview"
+                >
+                  <rect width="400" height="260" fill="#EAF1FB" />
+                  <path
+                    d="M-10 200C80 170 120 230 220 190S350 120 420 150"
+                    stroke="#CFE0F7"
+                    stroke-width="16"
+                    fill="none"
+                  />
+                  <rect
+                    x="250"
+                    y="20"
+                    width="110"
+                    height="70"
+                    rx="10"
+                    fill="#DDEFD9"
+                  />
+                  <rect
+                    x="30"
+                    y="140"
+                    width="80"
+                    height="60"
+                    rx="10"
+                    fill="#DDEFD9"
+                  />
+                  <g
+                    stroke="#fff"
+                    stroke-width="9"
+                    fill="none"
+                    stroke-linecap="round"
+                  >
+                    <path d="M0 100H400" />
+                    <path d="M130 0V260" />
+                    <path d="M300 0L240 260" />
+                  </g>
+                  <g stroke="#D3DDEE" stroke-width="1.5" fill="none">
+                    <path d="M0 100H400" />
+                    <path d="M130 0V260" />
+                    <path d="M300 0L240 260" />
+                  </g>
+                  <path
+                    d="M200 168s30-26 30-52a30 30 0 1 0-60 0c0 26 30 52 30 52z"
+                    fill="#E5322D"
+                  />
+                  <circle cx="200" cy="116" r="11" fill="#fff" />
+                </svg>
+                <div
+                  class="absolute left-3 top-3 max-w-[70%] rounded-xl bg-sf p-3 shadow-lg"
+                >
+                  <p class="text-sm font-bold">Ridhi Sidhi Software</p>
+                  <p id="oAddr2" class="text-xs text-mute"></p>
+                  <a
+                    class="oMapLink mt-2 inline-flex items-center gap-1.5 rounded-lg bg-brand px-3 py-1.5 text-xs font-bold text-white"
+                    href="#contact"
+                    target="_blank"
+                    rel="noopener"
+                    ><svg
+                      viewBox="0 0 24 24"
+                      width="13"
+                      height="13"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"
+                      />
+                    </svg>
+                    Open in Maps</a
+                  >
+                </div>
+              </div>
+              <div
+                class="flex flex-wrap items-center justify-between gap-3 p-4"
+              >
+                <div class="flex items-center gap-3">
+                  <span class="text-[#0F6B35]"
+                    ><svg
+                      viewBox="0 0 24 24"
+                      width="20"
+                      height="20"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"
+                      />
+                      <circle cx="12" cy="10" r="2.5" /></svg
+                  ></span>
+                  <div>
+                    <p class="text-sm font-bold">Find us on the map</p>
+                    <p class="text-xs text-mute">
+                      Directions open in your maps app
+                    </p>
+                  </div>
+                </div>
+                <a
+                  class="oMapLink inline-flex items-center gap-1.5 rounded-lg bg-[#E3F0FF] px-3 py-2 text-xs font-bold text-brand"
+                  href="#contact"
+                  target="_blank"
+                  rel="noopener"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    width="14"
+                    height="14"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"
+                    />
+                  </svg>
+                  Open in Maps</a
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="border-y border-line bg-bg">
+          <div class="mx-auto max-w-6xl 2xl:max-w-7xl px-5 py-12 sm:py-16">
+            <p
+              class="text-center font-mono text-xs font-bold uppercase tracking-widest text-acc"
+            >
+              &mdash; Get in touch &mdash;
+            </p>
+            <h2 class="mt-2 text-center text-3xl font-extrabold">
+              Reach Ridhi Sidhi Software Across Channels
+            </h2>
+            <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <a
+                href="tel:+919782999690"
+                class="block rounded-2xl border border-line bg-sf p-6"
+                ><span
+                  class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#E3F0FF] text-brand h-11 w-11"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    width="22"
+                    height="22"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="3" y="7" width="18" height="13" rx="2" />
+                    <path
+                      d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"
+                    /></svg
+                ></span>
+                <p class="mt-4 font-extrabold">Sales &amp; Demos</p>
+                <p class="mt-2 text-sm text-mute">
+                  New hospital and lab setups, product demonstrations and module
+                  pricing.
+                </p>
+                <p
+                  class="mt-4 break-words font-mono text-sm font-bold text-brand"
+                >
+                  +91 9782999690
+                </p></a
+              >
+              <a
+                href="tel:+919887953751"
+                class="block rounded-2xl border border-line bg-sf p-6"
+                ><span
+                  class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#E3F0FF] text-brand h-11 w-11"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    width="22"
+                    height="22"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 14v-2a8 8 0 0 1 16 0v2" />
+                    <rect x="3" y="14" width="4" height="6" rx="1.5" />
+                    <rect x="17" y="14" width="4" height="6" rx="1.5" />
+                    <path d="M19 20a4 4 0 0 1-4 2h-2" /></svg
+                ></span>
+                <p class="mt-4 font-extrabold">Technical Support</p>
+                <p class="mt-2 text-sm text-mute">
+                  Dedicated help for running hospitals, clinics and labs.
+                </p>
+                <p
+                  class="mt-4 break-words font-mono text-sm font-bold text-brand"
+                >
+                  +91 9887953751
+                </p></a
+              >
+              <a
+                href="https://wa.me/919782999690"
+                target="_blank"
+                rel="noopener"
+                class="block rounded-2xl border border-line bg-sf p-6"
+                ><span
+                  class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#E3F0FF] text-brand h-11 w-11"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    width="22"
+                    height="22"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.2A8 8 0 1 1 21 12z"
+                    /></svg
+                ></span>
+                <p class="mt-4 font-extrabold">WhatsApp Fast Desk</p>
+                <p class="mt-2 text-sm text-mute">
+                  Instant chat with our technical and customer success team.
+                </p>
+                <p
+                  class="mt-4 break-words font-mono text-sm font-bold text-brand"
+                >
+                  Chat on WhatsApp
+                </p></a
+              >
+              <a
+                href="https://www.ridhisidhisoftware.com"
+                target="_blank"
+                rel="noopener"
+                class="block rounded-2xl border border-line bg-sf p-6"
+                ><span
+                  class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#E3F0FF] text-brand h-11 w-11"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    width="22"
+                    height="22"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="9" />
+                    <path
+                      d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"
+                    /></svg
+                ></span>
+                <p class="mt-4 font-extrabold">Company Website</p>
+                <p class="mt-2 text-sm text-mute">
+                  Explore our products, services and company updates.
+                </p>
+                <p
+                  class="mt-4 break-words font-mono text-sm font-bold text-brand"
+                >
+                  ridhisidhisoftware.com
+                </p></a
+              >
+            </div>
+          </div>
+        </section>
+
+        <section class="border-y border-line bg-sf">
+          <div class="mx-auto max-w-6xl 2xl:max-w-7xl px-5 py-12 sm:py-16">
+            <div class="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p class="text-sm font-bold text-acc">Visit or book a demo</p>
+                <h2 class="mt-1 text-3xl font-extrabold">
+                  Planning to set up or upgrade your facility?
+                </h2>
+                <p class="mt-2 max-w-2xl text-mute">
+                  Whether you are opening a new hospital, upgrading a
+                  multi-branch lab or moving a pharmacy off paper, we will walk
+                  you through the right setup.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-3">
+                <a
+                  href="tel:+919782999690"
+                  class="rounded-lg bg-deep px-5 py-3 text-sm font-bold text-white"
+                  >Schedule a demo</a
+                ><a
+                  href="https://wa.me/919782999690"
+                  target="_blank"
+                  rel="noopener"
+                  class="rounded-lg border border-line bg-bg px-5 py-3 text-sm font-bold"
+                  >WhatsApp us</a
+                >
+              </div>
+            </div>
+            <ol class="mt-8 grid gap-4 md:grid-cols-3">
+              <li class="rounded-xl border border-line bg-bg p-5">
+                <span
+                  class="grid h-8 w-8 place-items-center rounded-full bg-acc font-bold text-[#1A0E00]"
+                  >1</span
+                >
+                <p class="mt-3 font-bold">Call ahead or book</p>
+                <p class="mt-1 text-sm text-mute">
+                  Contact us in advance so a specialist who knows your type of
+                  facility is ready for you.
+                </p>
+              </li>
+              <li class="rounded-xl border border-line bg-bg p-5">
+                <span
+                  class="grid h-8 w-8 place-items-center rounded-full bg-acc font-bold text-[#1A0E00]"
+                  >2</span
+                >
+                <p class="mt-3 font-bold">See a live demo</p>
+                <p class="mt-1 text-sm text-mute">
+                  Watch the modules you need running, from registration and
+                  billing to lab reports and accounts.
+                </p>
+              </li>
+              <li class="rounded-xl border border-line bg-bg p-5">
+                <span
+                  class="grid h-8 w-8 place-items-center rounded-full bg-acc font-bold text-[#1A0E00]"
+                  >3</span
+                >
+                <p class="mt-3 font-bold">Get a setup recommendation</p>
+                <p class="mt-1 text-sm text-mute">
+                  We look at your beds, daily OPD footfall, departments and
+                  insurance tie-ups, then suggest on-premises or cloud hosting
+                  and a go-live plan with a quote.
+                </p>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="mx-auto max-w-6xl 2xl:max-w-7xl px-5 py-12 sm:py-16">
+          <h2 class="text-3xl font-extrabold">What you can expect from us</h2>
+          <div class="mt-8 grid gap-4 md:grid-cols-3">
+            <div class="rounded-2xl border border-line bg-sf p-6">
+              <p class="font-extrabold text-brand">Reliable when it matters</p>
+              <p class="mt-2 text-sm text-mute">
+                Billing and registration keep running on your local network
+                during internet outages, then sync when you are back online.
+              </p>
+            </div>
+            <div class="rounded-2xl border border-line bg-sf p-6">
+              <p class="font-extrabold text-brand">Hands-on help</p>
+              <p class="mt-2 text-sm text-mute">
+                From printer and analyzer setup to staff training, our team
+                stays with you through go-live and afterwards.
+              </p>
+            </div>
+            <div class="rounded-2xl border border-line bg-sf p-6">
+              <p class="font-extrabold text-brand">
+                Built around your workflow
+              </p>
+              <p class="mt-2 text-sm text-mute">
+                Your logo, packages, report layouts and follow-up messages, set
+                up to match how your facility works.
+              </p>
+            </div>
+          </div>
+        </section>
+        <!-- FAQ -->
+        <section class="mx-auto max-w-3xl px-5 py-12 sm:py-16">
+          <h2 id="faqSec" class="text-3xl font-extrabold">
+            Questions facilities ask us
+          </h2>
+          <div id="faqList" class="mt-6 space-y-3"></div>
+        </section>
+
+        <!-- CTA -->
+        <section
+          class="text-white"
+          style="background: linear-gradient(135deg, #0b2e78, #1450b8)"
+        >
+          <div
+            class="mx-auto flex max-w-6xl 2xl:max-w-7xl flex-wrap items-center justify-between gap-6 px-5 py-12"
+          >
+            <div>
+              <p
+                class="font-mono text-xs font-bold uppercase tracking-widest text-acc"
+              >
+                &mdash; Get started
+              </p>
+              <h2 class="mt-2 text-3xl font-extrabold">
+                See Ridhi Sidhi HMS working in your facility
+              </h2>
+              <p class="mt-2 text-white/85">
+                Talk to our sales team for a walkthrough of the modules you
+                need.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <a
+                href="tel:+919782999690"
+                class="inline-flex items-center gap-2 rounded-lg bg-acc px-6 py-3 text-sm font-bold text-[#1A0E00]"
+                ><svg
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"
+                  />
+                </svg>
+                Book a demo</a
+              ><a
+                href="mailto:info@ridhisidhisoftware.com"
+                class="rounded-lg border border-white/40 px-6 py-3 text-sm font-bold"
+                >Contact us</a
+              >
+            </div>
+          </div>
+        </section>
+      </div>
+      <div data-page="blog">
+        <section class="border-b border-line bg-sf">
+          <div class="mx-auto max-w-6xl 2xl:max-w-7xl px-5 py-12 sm:py-16">
+            <p
+              class="font-mono text-xs font-bold uppercase tracking-widest text-acc"
+            >
+              &mdash; Blog &mdash;
+            </p>
+            <h1 class="mt-2 text-3xl font-extrabold sm:text-4xl">
+              Insights for hospitals, clinics and labs
+            </h1>
+            <p class="mt-3 max-w-2xl text-mute">
+              Practical articles on hospital software, lab workflows, billing
+              and data safety, written for owners, administrators and doctors.
+            </p>
+            <div id="bChips" class="mt-6 flex flex-wrap gap-2 text-sm"></div>
+          </div>
+        </section>
+        <section class="mx-auto max-w-6xl 2xl:max-w-7xl px-5 py-10 sm:py-14">
+          <div
+            id="bGrid"
+            class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+          ></div>
+        </section>
+      </div>
+      <div data-page="blog-article">
+        <article class="mx-auto max-w-3xl px-5 py-10 sm:py-14">
+          <a href="#blog" class="text-sm font-bold text-brand"
+            >&lsaquo; All articles</a
+          >
+          <p class="mt-5">
+            <span
+              id="bCat"
+              class="rounded-full bg-[#E3F0FF] px-3 py-1 text-xs font-bold text-brand"
+            ></span>
+          </p>
+          <h1
+            id="bTitle"
+            class="mt-3 text-3xl font-extrabold leading-tight sm:text-4xl"
+          ></h1>
+          <p id="bMeta" class="mt-3 text-sm text-mute"></p>
+          <div id="bCover" class="mt-6 overflow-hidden rounded-2xl"></div>
+          <div id="bBody" class="text-base leading-7"></div>
+          <div class="mt-10 rounded-2xl bg-deep p-6 text-white">
+            <p class="text-xl font-extrabold">
+              See how Ridhi Sidhi HMS handles this
+            </p>
+            <p class="mt-1 text-sm text-white/85">
+              Book a walkthrough of the modules your facility needs.
+            </p>
+            <a
+              href="#contact"
+              class="mt-4 inline-block rounded-lg bg-acc px-5 py-3 text-sm font-bold text-[#1A0E00]"
+              >Book a free demo</a
+            >
+          </div>
+          <h2 class="mt-12 text-2xl font-extrabold">Keep reading</h2>
+          <div id="bRel" class="mt-4 grid gap-4 sm:grid-cols-2"></div>
+        </article>
+      </div>
+    </main>
+
+    <footer class="bg-deep text-white">
+      <div
+        class="mx-auto flex max-w-6xl 2xl:max-w-7xl flex-wrap items-center justify-between gap-3 border-t border-white/15 px-5 py-6 text-sm"
+      >
+        <p class="flex items-center gap-3">
+          <img
+            src="assets/logo.jpg"
+            alt=""
+            class="h-8 w-8 rounded-full object-cover"
+          /><span
+            ><b>Ridhi Sidhi HMS</b> · Your complete healthcare solution</span
+          >
+        </p>
+        <p>+91 9782999690 · 9887953751</p>
+      </div>
+    </footer>
+
+    <a
+      href="https://wa.me/919782999690?text=Hello%20Ridhi%20Sidhi%20Software%2C%20I%20would%20like%20to%20know%20more%20about%20your%20hospital%20management%20system."
+      target="_blank"
+      rel="noopener"
+      class="wa"
+      aria-label="Chat on WhatsApp at +91 9782999690"
+      ><span class="wi"
+        ><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.2A8 8 0 1 1 21 12z"
+            fill="none"
+            stroke="#fff"
+            stroke-width="1.8"
+            stroke-linejoin="round"
+          />
+          <g transform="translate(6.6 6.6) scale(.45)">
+            <path
+              fill="#fff"
+              d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"
+            />
+          </g></svg></span
+      ><span class="wl">Chat on WhatsApp &middot; +91 9782999690</span></a
+    >
+    <div
+      id="scrim"
+      class="fixed inset-0 z-40 bg-[#0B1B3F]/40"
+      aria-hidden="true"
+    ></div>
+    <aside
+      id="drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Site menu"
+      class="z-50 flex h-full w-[86%] max-w-sm flex-col bg-sf shadow-2xl"
+      style="
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      "
+    >
+      <div
+        class="flex items-center justify-between border-b border-line px-5 py-3"
+      >
+        <div class="flex items-center gap-2 font-extrabold text-brand">
+          <img
+            id="dLogo"
+            alt=""
+            class="h-9 w-9 rounded-full object-cover"
+          /><span>Ridhi Sidhi <span class="text-acc">HMS</span></span>
+        </div>
+        <button
+          id="dClose"
+          aria-label="Close menu"
+          class="grid h-10 w-10 place-items-center rounded-lg border border-line"
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M5 5l14 14M19 5L5 19" />
+          </svg>
+        </button>
+      </div>
+      <nav
+        id="dlinks"
+        class="flex-1 space-y-1 overflow-y-auto px-4 py-4"
+        aria-label="Pages"
+      ></nav>
+      <div class="space-y-2 px-4 pb-4">
+        <a
+          href="#contact"
+          class="block rounded-xl bg-acc py-3 text-center text-sm font-bold text-[#1A0E00]"
+          >Book a free demo</a
+        >
+      </div>
+      <div class="border-t border-line bg-bg px-5 py-5">
+        <div
+          id="dContact"
+          class="flex flex-col gap-3 text-sm font-semibold"
+        ></div>
+        <div
+          id="dSocial"
+          class="mt-4 flex items-center gap-3"
+          aria-label="Social media"
+        ></div>
+      </div>
+    </aside>
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

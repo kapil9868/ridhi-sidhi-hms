@@ -1,0 +1,15 @@
+{
+  "name": "ridhi-sidhi-hms",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ridhi Sidhi HMS marketing website",
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/input.css -o ./css/tailwind.css --minify",
+    "watch:css": "tailwindcss -i ./src/input.css -o ./css/tailwind.css --watch",
+    "build": "npm run build:css && node scripts/build.js",
+    "start": "npx serve ."
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}
