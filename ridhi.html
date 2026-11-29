@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ridhi Sidhi HMS – Hospital Management System</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config={theme:{extend:{fontFamily:{sans:['Sora','system-ui','sans-serif']},colors:{bg:'var(--bg)',sf:'var(--sf)',ink:'var(--ink)',mute:'var(--mute)',line:'var(--line)',brand:'var(--brand)',deep:'var(--deep)',acc:'#F58220'}}}}
+</script>
+<style>
+:root{color-scheme:light;--bg:#F4F8FF;--sf:#FFFFFF;--ink:#0B1B3F;--mute:#52607F;--line:#D9E3F5;--brand:#1450B8;--deep:#0B2E78;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink)}
+:focus-visible{outline:3px solid #F58220;outline-offset:2px}
+.bar{transform-origin:bottom;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleY(0)}}
+@media (prefers-reduced-motion:reduce){.bar{animation:none}html{scroll-behavior:auto}}
+.ecg{stroke-dasharray:110 290;animation:ecg 2.6s linear infinite}
+@keyframes ecg{from{stroke-dashoffset:400}to{stroke-dashoffset:0}}
+.pulse{animation:pulse 1.6s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(15,107,53,.55)}100%{box-shadow:0 0 0 9px rgba(15,107,53,0)}}
+.amb{animation:drive 14s linear infinite}
+@keyframes drive{from{transform:translateX(-120px)}to{transform:translateX(calc(100vw - 130px))}}
+.beacon{animation:beacon .6s steps(2) infinite}
+@keyframes beacon{50%{opacity:.15}}
+.wheel{transform-box:fill-box;transform-origin:center;animation:spin .6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.xblink{animation:xb 1.6s ease-in-out infinite}
+@keyframes xb{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.ecg,.pulse,.amb,.beacon,.wheel,.xblink{animation:none}.amb{transform:translateX(30vw)}}
+details summary{cursor:pointer;list-style:none}details summary::-webkit-details-marker{display:none}
+details[open] .pm{transform:rotate(45deg)}
+.fl{animation:fl 6s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-16px) rotate(14deg)}}
+@media (prefers-reduced-motion:reduce){.fl{animation:none}}
+[data-page]{display:none}[data-page].on{display:block}
+.snap{scroll-snap-type:x mandatory;scrollbar-width:none}.snap::-webkit-scrollbar{display:none}.snap>*{scroll-snap-align:start}
+body{overflow-x:clip}h1,h2,h3,p,li{overflow-wrap:break-word}img,svg{max-width:100%}
+@media (max-width:380px){html{font-size:15px}}
+#drawer{position:fixed;top:0;right:0;visibility:hidden;transform:translateX(100%);transition:transform .3s ease,visibility 0s .3s}
+#drawer.open{visibility:visible;transform:none;transition:transform .3s ease}
+#scrim{opacity:0;pointer-events:none;transition:opacity .3s}#scrim.open{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){#drawer,#scrim{transition:none}}
+@media (min-width:1024px){#drawer,#scrim{display:none}}
+.dd{position:absolute;left:0;top:100%;z-index:30;width:21rem;visibility:hidden;opacity:0;transform:translateY(6px);transition:opacity .15s,transform .15s,visibility 0s .15s}
+[data-grp]:hover .dd,[data-grp]:focus-within .dd,[data-grp].open .dd{visibility:visible;opacity:1;transform:none;transition:opacity .15s,transform .15s}
+[data-grp]>button svg{transition:transform .15s}[data-grp]:hover>button svg,[data-grp].open>button svg{transform:rotate(180deg)}
+@media (prefers-reduced-motion:reduce){.dd,[data-grp]>button svg{transition:none}}
+.wa{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;flex-direction:row-reverse;align-items:center;border-radius:999px;background:#25D366;color:#fff;box-shadow:0 6px 18px rgba(11,27,63,.28);text-decoration:none}
+.wa .wi{position:relative;display:grid;width:56px;height:56px;place-items:center}
+.wa .wi::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:50%;background:#25D366;animation:waP 2s ease-out infinite}
+@keyframes waP{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.6);opacity:0}}
+.wa .wl{max-width:0;overflow:hidden;white-space:nowrap;font-size:14px;font-weight:700;transition:max-width .3s,padding .3s}
+.wa:hover .wl,.wa:focus-visible .wl{max-width:320px;padding:0 4px 0 18px}
+@media (prefers-reduced-motion:reduce){.wa .wi::before{animation:none}.wa .wl{transition:none}}
+</style>
+</head>
+<body class="font-sans antialiased">
+<a href="#home" id="skip" class="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-acc focus:px-4 focus:py-2 focus:font-bold focus:text-[#1A0E00]">Skip to content</a>
+
+<div class="hidden bg-deep text-xs text-white lg:block">
+  <div class="mx-auto flex max-w-6xl 2xl:max-w-7xl flex-wrap items-center justify-between gap-x-5 gap-y-2 px-5 py-2">
+    <div id="tbContact" class="flex flex-wrap items-center gap-x-5 gap-y-1">
+      <a href="tel:+919782999690" class="flex items-center gap-1.5 font-semibold hover:text-acc"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg><span>+91 9782999690</span></a>
+      <a href="mailto:info@ridhisidhisoftware.com" class="flex items-center gap-1.5 font-semibold hover:text-acc" aria-label="Email us"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span class="hidden sm:inline">info@ridhisidhisoftware.com</span><span class="sm:hidden">Email us</span></a>
+    </div>
+    <div id="tbSocial" class="flex items-center gap-2" aria-label="Social media"><a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook" class="grid h-8 w-8 place-items-center rounded-full bg-white/10 hover:bg-acc hover:text-[#1A0E00]"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg></a><a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn" class="grid h-8 w-8 place-items-center rounded-full bg-white/10 hover:bg-acc hover:text-[#1A0E00]"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a><a href="https://x.com/" target="_blank" rel="noopener" aria-label="X" class="grid h-8 w-8 place-items-center rounded-full bg-white/10 hover:bg-acc hover:text-[#1A0E00]"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-7.2 8.2L23.3 22h-6.6l-5.2-6.8L5.6 22H2.5l7.7-8.8L1.9 2h6.8l4.7 6.2L18.9 2zm-1.2 18h1.7L7.3 3.9H5.5L17.7 20z"/></svg></a><a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok" class="grid h-8 w-8 place-items-center rounded-full bg-white/10 hover:bg-acc hover:text-[#1A0E00]"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M16.6 2h-3.2v13.1a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.1 6.1 0 1 0 5.2 6V8.4a7.5 7.5 0 0 0 4.4 1.4V6.6a4.4 4.4 0 0 1-4.4-4.6z"/></svg></a></div>
+  </div>
+</div>
+<header class="sticky z-20 border-b border-line bg-bg" style="top:env(safe-area-inset-top,0px)">
+  <div class="mx-auto flex max-w-6xl 2xl:max-w-7xl items-center justify-between px-5 py-3">
+    <a href="#home" class="flex min-w-0 items-center gap-2 text-sm font-extrabold text-brand sm:text-base">
+      <img src="data:image/jpeg;base64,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" alt="Ridhi Sidhi Software logo" class="h-10 w-10 rounded-full object-cover">
+      <span>Ridhi Sidhi <span class="text-acc">HMS</span></span>
+    </a>
+    <nav id="dnav" class="ml-auto mr-3 hidden items-center gap-0.5 text-sm font-semibold lg:flex" aria-label="Main"></nav>
+    <div class="flex shrink-0 items-center gap-2"><a href="#contact" class="hidden shrink-0 rounded-lg bg-acc px-3 py-2 text-xs font-bold text-[#1A0E00] sm:px-4 sm:inline-block sm:text-sm"><span class="hidden sm:inline">Book a free demo</span><span class="sm:hidden">Book demo</span></a><button id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer" class="grid h-10 w-10 place-items-center rounded-lg border border-line lg:hidden"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>
+  </div>
+</header>
+
+<main id="top">
+<div data-page="home">
+
+<!-- Hero -->
+<section class="relative mx-auto grid max-w-6xl 2xl:max-w-7xl gap-10 px-5 py-10 sm:py-14 lg:grid-cols-2 lg:py-20">
+  <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+    <svg class="fl absolute left-[4%] top-[8%]" width="26" height="26" viewBox="0 0 24 24"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" fill="#F58220" opacity=".35"/></svg>
+    <svg class="fl absolute left-[46%] top-[4%]" style="animation-delay:-2s" width="18" height="18" viewBox="0 0 24 24"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" fill="var(--brand)" opacity=".3"/></svg>
+    <svg class="fl absolute right-[3%] top-[40%]" style="animation-delay:-4s" width="30" height="30" viewBox="0 0 24 24"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" fill="#F58220" opacity=".28"/></svg>
+    <svg class="fl absolute bottom-[6%] left-[40%]" style="animation-delay:-1s" width="22" height="22" viewBox="0 0 24 24"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" fill="var(--brand)" opacity=".28"/></svg>
+    <svg class="fl absolute bottom-[10%] left-[8%]" style="animation-delay:-3s" width="16" height="16" viewBox="0 0 24 24"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" fill="#E5322D" opacity=".3"/></svg>
+  </div>
+  <div class="flex flex-col justify-center">
+    <p class="text-sm font-bold text-acc">Smart solutions. Better healthcare.</p>
+    <h1 class="mt-3 text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl" style="color:var(--brand)">One patient record for every department.</h1>
+    <p class="mt-5 max-w-md text-mute">Our hospital management system connects the front desk, clinical teams, lab, pharmacy and accounts, so your staff spend the day on patients instead of paperwork.</p>
+    <div class="mt-7 flex flex-wrap gap-3">
+      <a href="#contact" class="rounded-lg bg-deep px-5 py-3 text-sm font-bold text-white">Book a free demo</a>
+      <a href="#products" class="rounded-lg border border-line bg-sf px-5 py-3 text-sm font-bold">Explore products</a>
+    </div>
+    <ul class="mt-6 grid max-w-md gap-1 text-sm text-mute"><li>✓ Accounts, HR and attendance included</li><li>✓ Works on local network, even when internet drops</li><li>✓ QR-verified reports on WhatsApp, SMS and email</li></ul>
+  </div>
+  <div class="rounded-2xl border border-line bg-sf p-5 shadow-lg" aria-label="Dashboard preview">
+    <div class="flex items-center justify-between"><p class="font-bold">Hospital dashboard</p><span class="flex items-center gap-2 rounded-full bg-[#E3F7EA] px-3 py-1 text-xs font-bold text-[#0F6B35]"><span class="pulse h-2 w-2 rounded-full bg-[#0F6B35]"></span>Live</span></div>
+    <svg viewBox="0 0 400 60" class="mt-3 h-12 w-full" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M0 30H70l8-6 8 6H120l8 4 10-34 10 46 8-16H200l10-8 12 8H270l8 4 10-34 10 46 8-16H400" stroke="var(--line)" stroke-width="2"/><path class="ecg" pathLength="400" d="M0 30H70l8-6 8 6H120l8 4 10-34 10 46 8-16H200l10-8 12 8H270l8 4 10-34 10 46 8-16H400" stroke="#F58220" stroke-width="3"/></svg>
+    <div class="mt-4 grid grid-cols-4 gap-2 text-center">
+      <div class="rounded-xl bg-bg p-2"><p class="text-lg font-extrabold sm:text-xl text-brand">128</p><p class="text-[11px] text-mute">OPD visits</p></div>
+      <div class="rounded-xl bg-bg p-2"><p class="text-lg font-extrabold sm:text-xl text-brand">14</p><p class="text-[11px] text-mute">Admissions</p></div>
+      <div class="rounded-xl bg-bg p-2"><p class="text-lg font-extrabold sm:text-xl text-brand">342</p><p class="text-[11px] text-mute">Lab tests</p></div>
+      <div class="rounded-xl bg-bg p-2"><p class="text-lg font-extrabold sm:text-xl text-acc">₹4.8L</p><p class="text-[11px] text-mute">Collection</p></div>
+    </div>
+    <div id="heroChart" class="mt-5 flex h-28 items-end gap-2"></div>
+    <div class="mt-1 flex justify-between text-[11px] text-mute"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+    <ul class="mt-4 space-y-2 text-sm">
+      <li class="flex justify-between gap-2 rounded-lg border border-line p-2.5 text-xs sm:text-sm"><span><b>T-041</b> OPD · General medicine</span><span class="font-bold text-brand">In consult</span></li>
+      <li class="flex justify-between gap-2 rounded-lg border border-line p-2.5 text-xs sm:text-sm"><span><b>T-042</b> Lab · CBC, LFT</span><span class="font-bold text-acc">Sample taken</span></li>
+      <li class="flex justify-between gap-2 rounded-lg border border-line p-2.5 text-xs sm:text-sm"><span><b>T-043</b> OPD · Orthopaedics</span><span class="font-bold text-mute">Waiting</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- Ambulance strip -->
+<div class="relative h-20 overflow-hidden border-t border-line" aria-hidden="true">
+  <div class="absolute inset-x-0 bottom-3 border-t-2 border-dashed border-line"></div>
+  <div class="amb absolute bottom-3 left-0">
+    <svg width="100" height="52" viewBox="0 0 100 52"><rect x="2" y="8" width="62" height="30" rx="4" fill="#fff" stroke="#1450B8" stroke-width="2"/><path d="M64 16h18l12 12v10H64z" fill="#fff" stroke="#1450B8" stroke-width="2"/><path d="M70 20h10l7 8H70z" fill="#BFD8FF"/><path d="M26 14h8v6h6v8h-6v6h-8v-6h-6v-8h6z" fill="#E5322D"/><rect class="beacon" x="28" y="2" width="12" height="6" rx="2" fill="#E5322D"/><rect x="2" y="30" width="92" height="4" fill="#F58220"/><g class="wheel"><circle cx="24" cy="40" r="8" fill="#0B1B3F"/><path d="M24 34v12M18 40h12" stroke="#9AA9CC" stroke-width="2"/></g><g class="wheel"><circle cx="76" cy="40" r="8" fill="#0B1B3F"/><path d="M76 34v12M70 40h12" stroke="#9AA9CC" stroke-width="2"/></g></svg>
+  </div>
+  <svg class="absolute bottom-3 right-3" width="70" height="64" viewBox="0 0 70 64"><rect x="6" y="14" width="58" height="50" rx="3" fill="var(--sf)" stroke="var(--brand)" stroke-width="2"/><path class="xblink" d="M30 20h10v8h8v10h-8v8H30v-8h-8V28h8z" fill="#E5322D"/><rect x="28" y="50" width="14" height="14" fill="var(--brand)"/></svg>
+</div>
+
+<!-- Trust strip -->
+<section class="border-y border-line bg-sf">
+  <div class="mx-auto grid max-w-6xl 2xl:max-w-7xl grid-cols-2 gap-6 px-5 py-8 text-center md:grid-cols-4">
+    <div><p class="text-3xl font-extrabold text-brand">4</p><p class="text-sm text-mute">Products for every kind of facility</p></div>
+    <div><p class="text-3xl font-extrabold text-brand">10+</p><p class="text-sm text-mute">Modules on a single record</p></div>
+    <div><p class="text-3xl font-extrabold text-brand">&lt; 30s</p><p class="text-sm text-mute">Target for OPD registration and ticket</p></div>
+    <div><p class="text-3xl font-extrabold text-brand">24×7</p><p class="text-sm text-mute">Remote support desk</p></div>
+  </div>
+</section>
+
+<section class="mx-auto max-w-6xl 2xl:max-w-7xl px-5 py-10 sm:py-14">
+  <div class="flex flex-wrap items-end justify-between gap-3"><div><h2 class="text-3xl font-extrabold">Built for every kind of facility</h2><p class="mt-2 max-w-xl text-mute">Start with one product and add departments later on the same record.</p></div><a href="#products" class="text-sm font-bold text-brand">View all products</a></div>
+  <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <a href="#products-hospital" class="rounded-2xl border border-line bg-sf p-5"><p class="font-extrabold text-brand">Hospital</p><p class="mt-2 text-sm text-mute">OPD to discharge, beds, billing and accounts.</p></a>
+    <a href="#products-clinic" class="rounded-2xl border border-line bg-sf p-5"><p class="font-extrabold text-brand">Clinic</p><p class="mt-2 text-sm text-mute">Appointments, consultations and fast billing.</p></a>
+    <a href="#products-lab" class="rounded-2xl border border-line bg-sf p-5"><p class="font-extrabold text-brand">Laboratory</p><p class="mt-2 text-sm text-mute">Sample to verified report, sent on WhatsApp.</p></a>
+    <a href="#products-pharmacy" class="rounded-2xl border border-line bg-sf p-5"><p class="font-extrabold text-brand">Pharmacy</p><p class="mt-2 text-sm text-mute">Batches, expiry and purchase in one place.</p></a>
+  </div>
+</section>
+<!-- Facility slider -->
+<section class="border-y border-line bg-sf">
+  <div class="mx-auto max-w-6xl 2xl:max-w-7xl px-5 py-10 sm:py-14">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <div><h2 class="text-3xl font-extrabold">From clinics to hospital chains</h2><p class="mt-2 max-w-xl text-mute">See how different kinds of healthcare facilities put the system to work.</p></div>
+      <div class="flex gap-2"><button id="sPrev" aria-label="Previous facility" class="h-10 w-10 rounded-full border border-line bg-bg text-lg font-bold">&lsaquo;</button><button id="sNext" aria-label="Next facility" class="h-10 w-10 rounded-full border border-line bg-bg text-lg font-bold">&rsaquo;</button></div>
+    </div>
+    <div id="slider" class="snap mt-8 flex gap-4 overflow-x-auto pb-2" tabindex="0" aria-label="Facility types"></div>
+    <div id="sDots" class="mt-4 flex justify-center gap-2"></div>
+  </div>
+</section>
+<!-- One record + workflow -->
+<section class="border-y border-line bg-sf">
+  <div class="mx-auto max-w-6xl 2xl:max-w-7xl px-5 py-12 sm:py-16">
+    <h2 class="text-3xl font-extrabold">Register a patient once. Every department sees it.</h2>
+    <div id="flowChips" class="mt-6 flex flex-wrap gap-2 text-sm font-bold">
+      <span class="rounded-full bg-deep px-4 py-2 text-white">One patient ID</span>
+      <span class="rounded-full border border-line bg-bg px-4 py-2">OPD</span><span class="rounded-full border border-line bg-bg px-4 py-2">IPD</span><span class="rounded-full border border-line bg-bg px-4 py-2">Lab</span><span class="rounded-full border border-line bg-bg px-4 py-2">Radiology</span><span class="rounded-full border border-line bg-bg px-4 py-2">Pharmacy</span><span class="rounded-full border border-line bg-bg px-4 py-2">Billing</span><span class="rounded-full border border-line bg-bg px-4 py-2">Accounts</span><span class="rounded-full border border-line bg-bg px-4 py-2">HR</span>
+    </div>
+    <ol class="mt-8 grid gap-4 md:grid-cols-4">
+      <li class="rounded-xl border border-line bg-bg p-5"><span class="grid h-8 w-8 place-items-center rounded-full bg-acc font-bold text-[#1A0E00]">1</span><p class="mt-3 font-bold">Register once</p><p class="mt-1 text-sm text-mute">Details are entered at the counter and become the one record every department uses.</p></li>
+      <li class="rounded-xl border border-line bg-bg p-5"><span class="grid h-8 w-8 place-items-center rounded-full bg-acc font-bold text-[#1A0E00]">2</span><p class="mt-3 font-bold">Care and orders</p><p class="mt-1 text-sm text-mute">Consults, lab, radiology and pharmacy orders move on that record with no retyping.</p></li>
+      <li class="rounded-xl border border-line bg-bg p-5"><span class="grid h-8 w-8 place-items-center rounded-full bg-acc font-bold text-[#1A0E00]">3</span><p class="mt-3 font-bold">Bill as you go</p><p class="mt-1 text-sm text-mute">Charges post as services happen. Deposits, credit and insurance stay on one bill.</p></li>
+      <li class="rounded-xl border border-line bg-bg p-5"><span class="grid h-8 w-8 place-items-center rounded-full bg-acc font-bold text-[#1A0E00]">4</span><p class="mt-3 font-bold">Close the day</p><p class="mt-1 text-sm text-mute">Collection posts to accounts, and attendance sits beside finance, so the day ends reconciled.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Why / leakage -->
+<section class="border-y border-line bg-sf">
+  <div class="mx-auto grid max-w-6xl 2xl:max-w-7xl gap-5 px-5 py-12 sm:py-16 md:grid-cols-3">
+    <div class="rounded-2xl border border-line bg-bg p-6"><h3 class="text-lg font-extrabold">Stop revenue leakage</h3><ul class="mt-3 space-y-2 text-sm text-mute"><li>✓ Lab and pharmacy release only after billing clearance</li><li>✓ Daily bed, nursing and doctor-visit charges accrue automatically</li><li>✓ Doctor share calculated for OPD, OT and reporting</li><li>✓ Deposit and credit limits tracked per patient</li></ul></div>
+    <div class="rounded-2xl border border-line bg-bg p-6"><h3 class="text-lg font-extrabold">Lab reports without retyping</h3><ul class="mt-3 space-y-2 text-sm text-mute"><li>✓ Direct analyzer link for results</li><li>✓ Barcode tracking from collection to sign-off</li><li>✓ Auto-verification and error checks</li><li>✓ QR-verified reports sent on WhatsApp, SMS and email</li></ul></div>
+    <div class="rounded-2xl border border-line bg-bg p-6"><h3 class="text-lg font-extrabold">Fast on a local network</h3><ul class="mt-3 space-y-2 text-sm text-mute"><li>✓ Billing and printing keep working without internet</li><li>✓ Encrypted cloud backup and owner mobile access</li><li>✓ Role-based access and audit trail on edits and refunds</li><li>✓ Setup, staff training and support through go-live</li></ul></div>
+  </div>
+</section>
+
+<section class="mx-auto max-w-6xl 2xl:max-w-7xl px-5 py-10 sm:py-14">
+  <div class="flex flex-wrap items-end justify-between gap-3"><div><h2 class="text-3xl font-extrabold">33 modules, from registration to analytics</h2><p class="mt-2 max-w-xl text-mute">Clinical, finance, admin and analytics modules that share one patient record.</p></div><a href="#modules" class="text-sm font-bold text-brand">See all modules</a></div>
+  <div id="homeMods" class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"></div>
+</section>
+<section class="border-y border-line bg-sf">
+  <div class="mx-auto grid max-w-6xl 2xl:max-w-7xl items-center gap-8 px-5 py-10 sm:py-14 lg:grid-cols-2">
+    <div><h2 class="text-3xl font-extrabold">See performance, not just records</h2><ul class="mt-4 space-y-2 text-sm text-mute"><li>✓ Doctor performance and revenue share</li><li>✓ Department revenue and bed occupancy</li><li>✓ Lab turnaround and discharge delays</li><li>✓ Inventory, expiry and day book reports</li></ul><a href="#analytics" class="mt-5 inline-block rounded-lg bg-deep px-5 py-3 text-sm font-bold text-white">Explore analytics</a></div>
+    <div class="rounded-2xl border border-line bg-bg p-5"><p class="font-bold">Revenue per month (₹ lakh)</p><div id="homeChart" class="mt-4 flex h-40 items-end gap-3"></div></div>
+  </div>
+</section>
+<section class="mx-auto max-w-6xl 2xl:max-w-7xl px-5 py-10 sm:py-14">
+  <div class="flex flex-wrap items-end justify-between gap-3"><div><h2 class="text-3xl font-extrabold">Plans that grow with you</h2><p class="mt-2 text-mute">Sample prices, excluding tax.</p></div><a href="#pricing" class="text-sm font-bold text-brand">Compare plans</a></div>
+  <div class="mt-8 grid gap-4 md:grid-cols-3">
+    <div class="rounded-2xl border border-line bg-sf p-6"><p class="font-extrabold">Basic Clinic</p><p class="mt-2 text-3xl font-extrabold">₹2,999<span class="text-sm font-normal text-mute"> /month</span></p><p class="mt-2 text-sm text-mute">Small clinics and solo practitioners.</p></div>
+    <div class="relative rounded-2xl border-2 border-acc bg-sf p-6"><span class="absolute -top-3 left-6 rounded-full bg-acc px-3 py-1 text-xs font-bold text-[#1A0E00]">Most popular</span><p class="font-extrabold">Professional</p><p class="mt-2 text-3xl font-extrabold">₹7,999<span class="text-sm font-normal text-mute"> /month</span></p><p class="mt-2 text-sm text-mute">Growing multispecialty hospitals.</p></div>
+    <div class="rounded-2xl bg-deep p-6 text-white"><p class="font-extrabold">Custom Enterprise</p><p class="mt-2 text-3xl font-extrabold">Custom</p><p class="mt-2 text-sm opacity-85">Large hospital chains.</p></div>
+  </div>
+</section>
+<section class="bg-deep text-white"><div class="mx-auto flex max-w-6xl 2xl:max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-10"><p class="text-2xl font-extrabold">See it running at your facility</p><a href="#contact" class="rounded-lg bg-acc px-6 py-3 text-sm font-bold text-[#1A0E00]">Book a free demo</a></div></section>
+
+</div>
+<div data-page="about">
+<!-- About -->
+<section class="mx-auto max-w-6xl 2xl:max-w-7xl px-5 py-12 sm:py-16">
+  <div class="grid gap-10 lg:grid-cols-2">
+    <div>
+      <div class="flex items-center gap-3">
+        <img src="data:image/jpeg;base64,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" alt="Ridhi Sidhi Software logo" class="h-14 w-14 rounded-full object-cover">
+        <p class="font-extrabold text-brand">Ridhi Sidhi <span class="text-acc">Software</span></p>
+      </div>
+      <h2 class="mt-5 text-3xl font-extrabold">Healthcare software built around how labs and hospitals really work</h2>
+      <p class="mt-4 text-mute">Ridhi Sidhi Software makes hospital, clinic and laboratory management software. Our goal is simple: fast, accurate reports and a smooth day for the people running the facility.</p>
+      <p class="mt-3 text-mute">We cover the whole journey from patient registration to the verified report in the patient’s hand. That includes billing, analyzer integration, QR-verified reports and delivery on WhatsApp, SMS and email. For labs buying equipment, we also offer software bundles with analyzers such as the MaxCOUNT 3-part hematology analyzer.</p>
+      <p class="mt-3 text-mute">Every setup is branded with your own logo, packages and follow-up messages, so patients see your name, backed by our technology.</p>
+      <div class="mt-6 grid gap-3 sm:grid-cols-3">
+        <div class="rounded-xl border border-line bg-sf p-4"><p class="font-extrabold text-brand">Our mission</p><p class="mt-1 text-sm text-mute">Give every lab, clinic and hospital the tools for accurate, trusted reporting.</p></div>
+        <div class="rounded-xl border border-line bg-sf p-4"><p class="font-extrabold text-brand">Our vision</p><p class="mt-1 text-sm text-mute">A complete healthcare solution that any facility can run with confidence.</p></div>
+        <div class="rounded-xl border border-line bg-sf p-4"><p class="font-extrabold text-brand">Our promise</p><p class="mt-1 text-sm text-mute">More accuracy, more speed and more trust, with fast reports and happy patients.</p></div>
+      </div>
+    </div>
+    <div class="rounded-2xl border border-line bg-sf p-6">
+      <h3 class="text-lg font-extrabold">What we build and support</h3>
+      <ul class="mt-4 grid gap-3 text-sm sm:grid-cols-2">
+        <li class="rounded-xl bg-bg p-4"><b>Hospital HIMS</b><br><span class="text-mute">OPD, IPD, billing, pharmacy and accounts on one record.</span></li>
+        <li class="rounded-xl bg-bg p-4"><b>Pathology management</b><br><span class="text-mute">Sample to report, with barcode tracking and auto-verification.</span></li>
+        <li class="rounded-xl bg-bg p-4"><b>Diagnostic management</b><br><span class="text-mute">Radiology, packages and collection centres.</span></li>
+        <li class="rounded-xl bg-bg p-4"><b>Analyzer integration</b><br><span class="text-mute">Direct machine link for faster, error-free results.</span></li>
+        <li class="rounded-xl bg-bg p-4"><b>Web applications</b><br><span class="text-mute">Patient and doctor portals, custom to your needs.</span></li>
+        <li class="rounded-xl bg-bg p-4"><b>Digital reports</b><br><span class="text-mute">QR-verified, tamper-proof reports on WhatsApp, SMS and email.</span></li>
+      </ul>
+      <div class="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-deep p-4 text-sm text-white">
+        <span>Smart solutions. Better healthcare.</span>
+        <a href="#contact" class="rounded-lg bg-acc px-4 py-2 font-bold text-[#1A0E00]">Talk to our team</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+<div data-page="why-us">
+<!-- Comparison -->
+<section class="mx-auto max-w-6xl 2xl:max-w-7xl px-5 py-12 sm:py-16">
+  <h2 id="whySec" class="text-3xl font-extrabold">Why facilities choose one platform over many tools</h2>
+  <div class="mt-8 overflow-x-auto rounded-2xl border border-line">
+    <table class="w-full min-w-[640px] text-left text-sm">
+      <thead class="bg-deep text-white"><tr><th class="p-4">Need</th><th class="p-4">Separate tools</th><th class="p-4">Ridhi Sidhi HMS</th></tr></thead>
+      <tbody class="bg-sf" id="cmp"></tbody>
+    </table>
+  </div>
+</section>
+
+
+</div>
+<div data-page="products">
+<!-- Products -->
+<section class="mx-auto max-w-6xl 2xl:max-w-7xl px-5 py-12 sm:py-16">
+  <h2 class="text-3xl font-extrabold">A system built for your kind of facility</h2>
+  <p class="mt-2 max-w-xl text-mute">Every product runs on the same platform. Start with one and add departments later without moving data.</p>
+  <div role="tablist" id="pTabs" class="mt-7 inline-flex flex-wrap rounded-xl border border-line bg-sf p-1"></div>
+  <div class="mt-6 grid gap-6 rounded-2xl border border-line bg-sf p-6 lg:grid-cols-2">
+    <div><h3 id="pTitle" class="text-2xl font-extrabold"></h3><p id="pText" class="mt-3 text-mute"></p><ul id="pList" class="mt-4 space-y-2 text-sm"></ul><a href="#contact" class="mt-6 inline-block rounded-lg bg-deep px-5 py-3 text-sm font-bold text-white">Book a demo</a></div>
+    <div class="rounded-xl bg-bg p-4"><div id="pKpi" class="grid grid-cols-2 gap-3 sm:grid-cols-4"></div><ul id="pRows" class="mt-4 space-y-2 text-sm"></ul></div>
+  </div>
+</section>
+
+<!-- Roles -->
+<section class="mx-auto max-w-6xl 2xl:max-w-7xl px-5 py-12 sm:py-16">
+  <h2 class="text-3xl font-extrabold">Each person sees the screen their job needs</h2>
+  <p class="mt-2 max-w-xl text-mute">Role-based menus and dashboards keep the cashier, the nurse and the owner focused on their own work.</p>
+  <div id="rTabs" class="mt-7 flex flex-wrap gap-2 text-sm"></div>
+  <ul id="rList" class="mt-5 grid gap-3 sm:grid-cols-3"></ul>
+</section>
+
+
+</div>
+<div data-page="modules">
+<!-- Modules -->
+<section class="mx-auto max-w-6xl 2xl:max-w-7xl px-5 py-12 sm:py-16">
+  <h2 class="text-3xl font-extrabold">Everything you need to run your hospital</h2>
+  <p class="mt-2 max-w-xl text-mute">Everything from registration to analytics. Select a category to see the modules.</p>
+  <div role="tablist" class="mt-7 inline-flex max-w-full flex-wrap rounded-xl border border-line bg-sf p-1" id="tabs"></div>
+  <div id="modGrid" class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"></div>
+</section>
+
+
+</div>
+<div data-page="analytics">
+<!-- Analytics -->
+<section class="border-y border-line bg-sf">
+  <div class="mx-auto max-w-6xl 2xl:max-w-7xl px-5 py-12 sm:py-16">
+    <h2 class="text-3xl font-extrabold">Reports and analytics that show performance</h2>
+    <p class="mt-2 max-w-xl text-mute">Switch the metric to see how the dashboards read. Every report exports to PDF or Excel.</p>
+    <div class="mt-8 grid gap-6 lg:grid-cols-3">
+      <div class="rounded-2xl border border-line bg-bg p-6 lg:col-span-2">
+        <div class="flex flex-wrap items-center justify-between gap-3"><p id="anTitle" class="font-bold"></p><div id="anBtns" class="flex flex-wrap gap-2 text-sm"></div></div>
+        <div id="anChart" class="mt-6 flex h-52 items-end gap-3"></div>
+        <div id="anLabels" class="mt-2 flex gap-3 text-xs text-mute"></div>
+      </div>
+      <ul class="space-y-3 text-sm">
+        <li class="rounded-xl bg-[#07142E] p-4 text-white" aria-label="Patient monitor preview">
+          <div class="flex items-center justify-between text-xs"><span class="opacity-70">ICU monitor · Bed 03</span><span class="flex items-center gap-1 font-bold text-[#3DDC84]"><span class="pulse h-2 w-2 rounded-full bg-[#3DDC84]"></span>Stable</span></div>
+          <div class="mt-2 flex items-end gap-5">
+            <div><p id="bpm" class="text-4xl font-extrabold leading-none text-[#3DDC84]">76</p><p class="text-[11px] opacity-70">BPM</p></div>
+            <div><p id="spo" class="text-xl font-bold text-[#6EA3FF]">98%</p><p class="text-[11px] opacity-70">SpO₂</p></div>
+            <div><p class="text-xl font-bold text-[#FFB066]">118/76</p><p class="text-[11px] opacity-70">BP</p></div>
+          </div>
+          <svg viewBox="0 0 400 60" class="mt-2 h-12 w-full" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M0 30H70l8-6 8 6H120l8 4 10-34 10 46 8-16H200l10-8 12 8H270l8 4 10-34 10 46 8-16H400" stroke="#1D3A6B" stroke-width="2"/><path class="ecg" pathLength="400" d="M0 30H70l8-6 8 6H120l8 4 10-34 10 46 8-16H200l10-8 12 8H270l8 4 10-34 10 46 8-16H400" stroke="#3DDC84" stroke-width="3"/></svg>
+        </li>
+        <li class="rounded-xl border border-line bg-bg p-4"><b>Doctor performance</b><br><span class="text-mute">Patients seen, consult time, revenue and share per doctor.</span></li>
+        <li class="rounded-xl border border-line bg-bg p-4"><b>Department revenue</b><br><span class="text-mute">OPD, IPD, lab, pharmacy and radiology side by side.</span></li>
+        <li class="rounded-xl border border-line bg-bg p-4"><b>Turnaround time</b><br><span class="text-mute">Lab and discharge delays flagged early.</span></li>
+        <li class="rounded-xl border border-line bg-bg p-4"><b>Inventory and expiry</b><br><span class="text-mute">Fast movers, dead stock and near-expiry batches.</span></li>
+        <li class="rounded-xl border border-line bg-bg p-4"><b>Day book and audit</b><br><span class="text-mute">End-of-day, ledgers, trial balance and edit logs.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+</div>
+<div data-page="pricing">
+<!-- Pricing -->
+<section class="border-y border-line bg-sf">
+  <div class="mx-auto max-w-6xl 2xl:max-w-7xl px-5 py-12 sm:py-16">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div><h2 class="text-3xl font-extrabold">Pricing that grows with your hospital</h2><p class="mt-2 text-mute">Sample prices in ₹, excluding tax. Final quote depends on beds, users and modules.</p></div>
+      <div class="inline-flex rounded-xl border border-line bg-bg p-1 text-sm font-bold" id="billing"><button data-b="m" class="rounded-lg px-4 py-2">Monthly</button><button data-b="y" class="rounded-lg px-4 py-2">Yearly · save 20%</button></div>
+    </div>
+    <div class="mt-8 grid gap-5 lg:grid-cols-3">
+      <article class="flex flex-col rounded-2xl border border-line bg-bg p-6">
+        <h3 class="text-lg font-extrabold">Basic Clinic</h3><p class="mt-1 text-sm text-mute">For single-doctor clinics, small labs and pharmacies.</p>
+        <p class="mt-5"><span class="price text-4xl font-extrabold" data-m="2999" data-y="2399"></span><span class="text-sm text-mute"> /month</span></p>
+        <ul class="mt-5 flex-1 space-y-2 text-sm"><li>✓ OPD, appointments and prescriptions</li><li>✓ Billing and receipts</li><li>✓ Basic lab and pharmacy</li><li>✓ Accounts and attendance basics</li><li>✓ Up to 5 users, 1 branch</li><li>✓ WhatsApp and SMS reports</li></ul>
+        <a href="#contact" class="mt-6 rounded-lg border border-line bg-sf py-3 text-center text-sm font-bold">Start with Basic</a>
+      </article>
+      <article class="relative flex flex-col rounded-2xl border-2 border-acc bg-bg p-6">
+        <span class="absolute -top-3 left-6 rounded-full bg-acc px-3 py-1 text-xs font-bold text-[#1A0E00]">Most hospitals pick this</span>
+        <h3 class="text-lg font-extrabold">Professional</h3><p class="mt-1 text-sm text-mute">For nursing homes and multi-specialty hospitals.</p>
+        <p class="mt-5"><span class="price text-4xl font-extrabold" data-m="7999" data-y="6399"></span><span class="text-sm text-mute"> /month</span></p>
+        <ul class="mt-5 flex-1 space-y-2 text-sm"><li>✓ Everything in Basic</li><li>✓ IPD, bed board, OT and nursing station</li><li>✓ Analyzer link and QR-verified reports</li><li>✓ Insurance, TPA and full accounts</li><li>✓ Purchase, store and expiry alerts</li><li>✓ Doctor and patient portals</li><li>✓ Analytics dashboards, 25 users, 3 branches</li></ul>
+        <a href="#contact" class="mt-6 rounded-lg bg-acc py-3 text-center text-sm font-bold text-[#1A0E00]">Book a demo</a>
+      </article>
+      <article class="flex flex-col rounded-2xl border border-line bg-deep p-6 text-white">
+        <h3 class="text-lg font-extrabold">Custom Enterprise</h3><p class="mt-1 text-sm opacity-80">For hospital chains and large projects.</p>
+        <p class="mt-5"><span class="text-4xl font-extrabold">Custom</span></p>
+        <ul class="mt-5 flex-1 space-y-2 text-sm"><li>✓ Everything in Professional</li><li>✓ Unlimited users and branches</li><li>✓ Custom branding, packages and workflows</li><li>✓ Print, report and form designer</li><li>✓ HL7, ERP and government-scheme integrations</li><li>✓ Group-level analytics and audit logs</li><li>✓ On-premise or private cloud, dedicated manager</li></ul>
+        <a href="#contact" class="mt-6 rounded-lg bg-white py-3 text-center text-sm font-bold text-[#0B2E78]">Talk to sales</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+</div>
+<div data-page="contact">
+<section class="relative overflow-hidden text-white" style="background:linear-gradient(135deg,#0B2E78,#1450B8)">
+  <svg class="pointer-events-none absolute inset-x-0 bottom-6 w-full opacity-15" viewBox="0 0 1200 60" preserveAspectRatio="none" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M0 30h300l12-8 12 8h120l10 6 14-40 14 52 10-18h240l12-10 14 10h160l10 6 14-40 14 52 10-18h226"/></svg>
+  <div class="relative mx-auto grid max-w-6xl 2xl:max-w-7xl items-center gap-10 px-5 py-12 sm:py-16 lg:grid-cols-2">
+    <div>
+      <span class="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/10 px-3 py-1.5 font-mono text-xs font-bold"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h2M13 8h2M9 12h2M13 12h2M10 21v-4h4v4"/></svg> Ridhi Sidhi Software &middot; Contact &amp; Office</span>
+      <h1 class="mt-5 text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl">Our <span class="text-acc">Office</span> &amp; Contact Details</h1>
+      <p class="mt-5 max-w-xl text-white/90">Ridhi Sidhi Software builds hospital, clinic and laboratory management software. Get in touch for a demo, a setup consultation or hands-on training for your team.</p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href="tel:+919782999690" class="inline-flex items-center gap-2 rounded-lg bg-acc px-5 py-3 text-sm font-bold text-[#1A0E00]"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg> Schedule a Demo</a>
+        <a href="https://wa.me/919782999690" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-lg border border-white/40 px-5 py-3 text-sm font-bold"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.2A8 8 0 1 1 21 12z"/></svg> WhatsApp Support</a>
+        <a href="mailto:info@ridhisidhisoftware.com" class="inline-flex items-center gap-2 rounded-lg border border-white/40 px-5 py-3 text-sm font-bold"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg> Email Us</a>
+      </div>
+    </div>
+    <div class="rounded-2xl border border-white/20 bg-white/10 p-6 backdrop-blur">
+      <p class="border-b border-white/20 pb-3 font-mono text-xs font-bold uppercase tracking-widest"><span class="mr-2 inline-block h-2 w-2 rounded-full bg-[#3DDC84]"></span>Ridhi Sidhi Software</p>
+      <ul class="mt-4 space-y-4">
+        <li class="flex items-center gap-3"><span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white/15"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span class="text-sm"><b id="oAddrH"></b> &middot; Office &amp; support hub</span></li>
+        <li class="flex items-center gap-3"><span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white/15"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="text-sm"><b>Working hours</b> &middot; <span id="oHoursH"></span></span></li>
+        <li class="flex items-center gap-3"><span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white/15"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><span class="text-sm"><b>Live demos</b> for hospital &amp; lab teams</span></li>
+        <li class="flex items-center gap-3"><span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white/15"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20a4 4 0 0 1-4 2h-2"/></svg></span><span class="text-sm"><b>Direct helpline:</b> +91 9782999690 / 9887953751</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="mx-auto max-w-6xl 2xl:max-w-7xl px-5 py-12 sm:py-16">
+  <div class="grid gap-6 lg:grid-cols-2">
+    <div class="rounded-2xl border border-line bg-sf p-6 sm:p-8">
+      <div class="flex items-center gap-4"><span class="grid h-12 w-12 place-items-center rounded-xl bg-[#E3F0FF] text-brand"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h2M13 8h2M9 12h2M13 12h2M10 21v-4h4v4"/></svg></span><div><h2 class="text-xl font-extrabold">Ridhi Sidhi Software</h2><p class="text-sm text-mute">Hospital, clinic &amp; lab management software</p></div></div>
+      <div class="mt-6 grid gap-6 border-t border-line pt-6 sm:grid-cols-2">
+        <div class="flex gap-3"><span class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#E3F0FF] text-brand"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div class="min-w-0"><p class="font-mono text-[11px] font-medium uppercase tracking-wider text-mute">Location &amp; address</p><p class="mt-0.5 break-words font-bold"><span id="oAddr"></span></p><p class="mt-0.5 text-xs text-mute">Meet our team in person or online</p></div></div>
+        <div class="flex gap-3"><span class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#E3F0FF] text-brand"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div class="min-w-0"><p class="font-mono text-[11px] font-medium uppercase tracking-wider text-mute">Office working hours</p><p class="mt-0.5 break-words font-bold"><span id="oHours"></span></p><p class="mt-0.5 text-xs text-mute">Timings confirmed when you book</p></div></div>
+        <div class="flex gap-3"><span class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#E3F0FF] text-brand"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><div class="min-w-0"><p class="font-mono text-[11px] font-medium uppercase tracking-wider text-mute">Sales &amp; demos</p><p class="mt-0.5 break-words font-bold"><a href="tel:+919782999690" class="text-brand">+91 9782999690</a></p><p class="mt-0.5 text-xs text-mute">New setups, demos and pricing</p></div></div>
+        <div class="flex gap-3"><span class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#E3F0FF] text-brand"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20a4 4 0 0 1-4 2h-2"/></svg></span><div class="min-w-0"><p class="font-mono text-[11px] font-medium uppercase tracking-wider text-mute">Technical support desk</p><p class="mt-0.5 break-words font-bold"><a href="tel:+919887953751" class="text-brand">+91 9887953751</a></p><p class="mt-0.5 text-xs text-mute">Questions and existing installations</p></div></div>
+        <div class="flex gap-3"><span class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#E3F0FF] text-brand"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.2A8 8 0 1 1 21 12z"/></svg></span><div class="min-w-0"><p class="font-mono text-[11px] font-medium uppercase tracking-wider text-mute">WhatsApp channel</p><p class="mt-0.5 break-words font-bold"><a href="https://wa.me/919782999690" target="_blank" rel="noopener" class="text-brand">+91 9782999690</a></p><p class="mt-0.5 text-xs text-mute">Direct text &amp; document line</p></div></div>
+        <div class="flex gap-3"><span class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#E3F0FF] text-brand"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div class="min-w-0"><p class="font-mono text-[11px] font-medium uppercase tracking-wider text-mute">Official email</p><p class="mt-0.5 break-words font-bold"><a href="mailto:info@ridhisidhisoftware.com" class="text-brand">info@ridhisidhisoftware.com</a></p><p class="mt-0.5 text-xs text-mute">Write to us any time</p></div></div>
+      </div>
+      <div class="mt-7 flex flex-wrap gap-3"><a href="tel:+919782999690" class="inline-flex items-center gap-2 rounded-lg bg-deep px-5 py-3 text-sm font-bold text-white"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg> Book Meeting</a><a href="https://www.ridhisidhisoftware.com" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-lg border border-line bg-bg px-5 py-3 text-sm font-bold"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg> ridhisidhisoftware.com</a></div>
+    </div>
+    <div class="overflow-hidden rounded-2xl border border-line bg-sf">
+      <div class="relative"><svg viewBox="0 0 400 260" class="block h-64 w-full" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map preview"><rect width="400" height="260" fill="#EAF1FB"/><path d="M-10 200C80 170 120 230 220 190S350 120 420 150" stroke="#CFE0F7" stroke-width="16" fill="none"/><rect x="250" y="20" width="110" height="70" rx="10" fill="#DDEFD9"/><rect x="30" y="140" width="80" height="60" rx="10" fill="#DDEFD9"/><g stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"><path d="M0 100H400"/><path d="M130 0V260"/><path d="M300 0L240 260"/></g><g stroke="#D3DDEE" stroke-width="1.5" fill="none"><path d="M0 100H400"/><path d="M130 0V260"/><path d="M300 0L240 260"/></g><path d="M200 168s30-26 30-52a30 30 0 1 0-60 0c0 26 30 52 30 52z" fill="#E5322D"/><circle cx="200" cy="116" r="11" fill="#fff"/></svg>
+        <div class="absolute left-3 top-3 max-w-[70%] rounded-xl bg-sf p-3 shadow-lg"><p class="text-sm font-bold">Ridhi Sidhi Software</p><p id="oAddr2" class="text-xs text-mute"></p><a class="oMapLink mt-2 inline-flex items-center gap-1.5 rounded-lg bg-brand px-3 py-1.5 text-xs font-bold text-white" href="#contact" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg> Open in Maps</a></div>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-3 p-4"><div class="flex items-center gap-3"><span class="text-[#0F6B35]"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><p class="text-sm font-bold">Find us on the map</p><p class="text-xs text-mute">Directions open in your maps app</p></div></div><a class="oMapLink inline-flex items-center gap-1.5 rounded-lg bg-[#E3F0FF] px-3 py-2 text-xs font-bold text-brand" href="#contact" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg> Open in Maps</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="border-y border-line bg-bg">
+  <div class="mx-auto max-w-6xl 2xl:max-w-7xl px-5 py-12 sm:py-16">
+    <p class="text-center font-mono text-xs font-bold uppercase tracking-widest text-acc">&mdash; Get in touch &mdash;</p>
+    <h2 class="mt-2 text-center text-3xl font-extrabold">Reach Ridhi Sidhi Software Across Channels</h2>
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <a href="tel:+919782999690" class="block rounded-2xl border border-line bg-sf p-6"><span class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#E3F0FF] text-brand h-11 w-11"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><p class="mt-4 font-extrabold">Sales &amp; Demos</p><p class="mt-2 text-sm text-mute">New hospital and lab setups, product demonstrations and module pricing.</p><p class="mt-4 break-words font-mono text-sm font-bold text-brand">+91 9782999690</p></a>
+      <a href="tel:+919887953751" class="block rounded-2xl border border-line bg-sf p-6"><span class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#E3F0FF] text-brand h-11 w-11"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20a4 4 0 0 1-4 2h-2"/></svg></span><p class="mt-4 font-extrabold">Technical Support</p><p class="mt-2 text-sm text-mute">Dedicated help for running hospitals, clinics and labs.</p><p class="mt-4 break-words font-mono text-sm font-bold text-brand">+91 9887953751</p></a>
+      <a href="https://wa.me/919782999690" target="_blank" rel="noopener" class="block rounded-2xl border border-line bg-sf p-6"><span class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#E3F0FF] text-brand h-11 w-11"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.2A8 8 0 1 1 21 12z"/></svg></span><p class="mt-4 font-extrabold">WhatsApp Fast Desk</p><p class="mt-2 text-sm text-mute">Instant chat with our technical and customer success team.</p><p class="mt-4 break-words font-mono text-sm font-bold text-brand">Chat on WhatsApp</p></a>
+      <a href="https://www.ridhisidhisoftware.com" target="_blank" rel="noopener" class="block rounded-2xl border border-line bg-sf p-6"><span class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#E3F0FF] text-brand h-11 w-11"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><p class="mt-4 font-extrabold">Company Website</p><p class="mt-2 text-sm text-mute">Explore our products, services and company updates.</p><p class="mt-4 break-words font-mono text-sm font-bold text-brand">ridhisidhisoftware.com</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="border-y border-line bg-sf">
+  <div class="mx-auto max-w-6xl 2xl:max-w-7xl px-5 py-12 sm:py-16">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div><p class="text-sm font-bold text-acc">Visit or book a demo</p><h2 class="mt-1 text-3xl font-extrabold">Planning to set up or upgrade your facility?</h2><p class="mt-2 max-w-2xl text-mute">Whether you are opening a new hospital, upgrading a multi-branch lab or moving a pharmacy off paper, we will walk you through the right setup.</p></div>
+      <div class="flex flex-wrap gap-3"><a href="tel:+919782999690" class="rounded-lg bg-deep px-5 py-3 text-sm font-bold text-white">Schedule a demo</a><a href="https://wa.me/919782999690" target="_blank" rel="noopener" class="rounded-lg border border-line bg-bg px-5 py-3 text-sm font-bold">WhatsApp us</a></div>
+    </div>
+    <ol class="mt-8 grid gap-4 md:grid-cols-3">
+      <li class="rounded-xl border border-line bg-bg p-5"><span class="grid h-8 w-8 place-items-center rounded-full bg-acc font-bold text-[#1A0E00]">1</span><p class="mt-3 font-bold">Call ahead or book</p><p class="mt-1 text-sm text-mute">Contact us in advance so a specialist who knows your type of facility is ready for you.</p></li>
+      <li class="rounded-xl border border-line bg-bg p-5"><span class="grid h-8 w-8 place-items-center rounded-full bg-acc font-bold text-[#1A0E00]">2</span><p class="mt-3 font-bold">See a live demo</p><p class="mt-1 text-sm text-mute">Watch the modules you need running, from registration and billing to lab reports and accounts.</p></li>
+      <li class="rounded-xl border border-line bg-bg p-5"><span class="grid h-8 w-8 place-items-center rounded-full bg-acc font-bold text-[#1A0E00]">3</span><p class="mt-3 font-bold">Get a setup recommendation</p><p class="mt-1 text-sm text-mute">We look at your beds, daily OPD footfall, departments and insurance tie-ups, then suggest on-premises or cloud hosting and a go-live plan with a quote.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="mx-auto max-w-6xl 2xl:max-w-7xl px-5 py-12 sm:py-16">
+  <h2 class="text-3xl font-extrabold">What you can expect from us</h2>
+  <div class="mt-8 grid gap-4 md:grid-cols-3">
+    <div class="rounded-2xl border border-line bg-sf p-6"><p class="font-extrabold text-brand">Reliable when it matters</p><p class="mt-2 text-sm text-mute">Billing and registration keep running on your local network during internet outages, then sync when you are back online.</p></div>
+    <div class="rounded-2xl border border-line bg-sf p-6"><p class="font-extrabold text-brand">Hands-on help</p><p class="mt-2 text-sm text-mute">From printer and analyzer setup to staff training, our team stays with you through go-live and afterwards.</p></div>
+    <div class="rounded-2xl border border-line bg-sf p-6"><p class="font-extrabold text-brand">Built around your workflow</p><p class="mt-2 text-sm text-mute">Your logo, packages, report layouts and follow-up messages, set up to match how your facility works.</p></div>
+  </div>
+</section>
+<!-- FAQ -->
+<section class="mx-auto max-w-3xl px-5 py-12 sm:py-16">
+  <h2 id="faqSec" class="text-3xl font-extrabold">Questions facilities ask us</h2>
+  <div id="faqList" class="mt-6 space-y-3"></div>
+</section>
+
+
+
+<!-- CTA -->
+<section class="text-white" style="background:linear-gradient(135deg,#0B2E78,#1450B8)"><div class="mx-auto flex max-w-6xl 2xl:max-w-7xl flex-wrap items-center justify-between gap-6 px-5 py-12"><div><p class="font-mono text-xs font-bold uppercase tracking-widest text-acc">&mdash; Get started</p><h2 class="mt-2 text-3xl font-extrabold">See Ridhi Sidhi HMS working in your facility</h2><p class="mt-2 text-white/85">Talk to our sales team for a walkthrough of the modules you need.</p></div><div class="flex flex-wrap gap-3"><a href="tel:+919782999690" class="inline-flex items-center gap-2 rounded-lg bg-acc px-6 py-3 text-sm font-bold text-[#1A0E00]"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg> Book a demo</a><a href="mailto:info@ridhisidhisoftware.com" class="rounded-lg border border-white/40 px-6 py-3 text-sm font-bold">Contact us</a></div></div></section>
+
+</div>
+<div data-page="blog">
+<section class="border-b border-line bg-sf"><div class="mx-auto max-w-6xl 2xl:max-w-7xl px-5 py-12 sm:py-16">
+  <p class="font-mono text-xs font-bold uppercase tracking-widest text-acc">&mdash; Blog &mdash;</p>
+  <h1 class="mt-2 text-3xl font-extrabold sm:text-4xl">Insights for hospitals, clinics and labs</h1>
+  <p class="mt-3 max-w-2xl text-mute">Practical articles on hospital software, lab workflows, billing and data safety, written for owners, administrators and doctors.</p>
+  <div id="bChips" class="mt-6 flex flex-wrap gap-2 text-sm"></div>
+</div></section>
+<section class="mx-auto max-w-6xl 2xl:max-w-7xl px-5 py-10 sm:py-14"><div id="bGrid" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div></section>
+</div>
+<div data-page="blog-article">
+<article class="mx-auto max-w-3xl px-5 py-10 sm:py-14">
+  <a href="#blog" class="text-sm font-bold text-brand">&lsaquo; All articles</a>
+  <p class="mt-5"><span id="bCat" class="rounded-full bg-[#E3F0FF] px-3 py-1 text-xs font-bold text-brand"></span></p>
+  <h1 id="bTitle" class="mt-3 text-3xl font-extrabold leading-tight sm:text-4xl"></h1>
+  <p id="bMeta" class="mt-3 text-sm text-mute"></p>
+  <div id="bCover" class="mt-6 overflow-hidden rounded-2xl"></div>
+  <div id="bBody" class="text-base leading-7"></div>
+  <div class="mt-10 rounded-2xl bg-deep p-6 text-white"><p class="text-xl font-extrabold">See how Ridhi Sidhi HMS handles this</p><p class="mt-1 text-sm text-white/85">Book a walkthrough of the modules your facility needs.</p><a href="#contact" class="mt-4 inline-block rounded-lg bg-acc px-5 py-3 text-sm font-bold text-[#1A0E00]">Book a free demo</a></div>
+  <h2 class="mt-12 text-2xl font-extrabold">Keep reading</h2>
+  <div id="bRel" class="mt-4 grid gap-4 sm:grid-cols-2"></div>
+</article>
+</div>
+</main>
+
+<footer class="bg-deep text-white"><div class="mx-auto flex max-w-6xl 2xl:max-w-7xl flex-wrap items-center justify-between gap-3 border-t border-white/15 px-5 py-6 text-sm"><p class="flex items-center gap-3"><img src="data:image/jpeg;base64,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" alt="" class="h-8 w-8 rounded-full object-cover"><span><b>Ridhi Sidhi HMS</b> · Your complete healthcare solution</span></p><p>+91 9782999690 · 9887953751</p></div></footer>
+
+<a href="https://wa.me/919782999690?text=Hello%20Ridhi%20Sidhi%20Software%2C%20I%20would%20like%20to%20know%20more%20about%20your%20hospital%20management%20system." target="_blank" rel="noopener" class="wa" aria-label="Chat on WhatsApp at +91 9782999690"><span class="wi"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.2A8 8 0 1 1 21 12z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><g transform="translate(6.6 6.6) scale(.45)"><path fill="#fff" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></g></svg></span><span class="wl">Chat on WhatsApp &middot; +91 9782999690</span></a>
+<div id="scrim" class="fixed inset-0 z-40 bg-[#0B1B3F]/40" aria-hidden="true"></div>
+<aside id="drawer" role="dialog" aria-modal="true" aria-label="Site menu" class="z-50 flex h-full w-[86%] max-w-sm flex-col bg-sf shadow-2xl" style="padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)">
+  <div class="flex items-center justify-between border-b border-line px-5 py-3">
+    <div class="flex items-center gap-2 font-extrabold text-brand"><img id="dLogo" alt="" class="h-9 w-9 rounded-full object-cover"><span>Ridhi Sidhi <span class="text-acc">HMS</span></span></div>
+    <button id="dClose" aria-label="Close menu" class="grid h-10 w-10 place-items-center rounded-lg border border-line"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  </div>
+  <nav id="dlinks" class="flex-1 space-y-1 overflow-y-auto px-4 py-4" aria-label="Pages"></nav>
+  <div class="space-y-2 px-4 pb-4"><a href="#contact" class="block rounded-xl bg-acc py-3 text-center text-sm font-bold text-[#1A0E00]">Book a free demo</a></div>
+  <div class="border-t border-line bg-bg px-5 py-5">
+    <div id="dContact" class="flex flex-col gap-3 text-sm font-semibold"></div>
+    <div id="dSocial" class="mt-4 flex items-center gap-3" aria-label="Social media"></div>
+  </div>
+</aside>
+<script>
+const $=id=>document.getElementById(id);
+let MODS={
+ Clinical:["Bed Management","Doctors Management","Appointment","Laboratory","Radiology","Pharmacy","OT (Operation Theatre)","Nursing","Wards Management","EMR","Blood Bank"],
+ Finance:["Billing","MIS Reports","Accounts & Finance","Inventory","Tally Interface","Insurance MGT"],
+ Admin:["Basic","Standard","Premium","Help Desk","Registration","Admin Management","Masters Management","Utilities","Documents Mgt System","File Tracking System","Equipment Management","CSSD & Waste MGT","House Keeping & Laundry","Diet & Canteen"],
+ Analytics:["Business Intelligence","Reports Builders"]
+};
+MODS={All:Object.values(MODS).flat(),...MODS};
+const PRODS={
+ Hospital:{t:"Hospital Management System",d:"Admission to discharge on one record. Beds, wards, nursing notes, daily charges and the final bill update in real time.",l:["IPD bed board and discharge summary","OT, nursing and radiology","Insurance, TPA and accounts"],k:[["Beds","96/120"],["Admitted","14"],["Discharges","9"],["Occupancy","80%"]],r:[["B-204 · Ward A Medicine","Admitted"],["B-118 · Ward B Surgery","Discharge due"],["ICU-03 · Critical care","Monitoring"]]},
+ Clinic:{t:"Clinic Management System",d:"Appointments, consultations and billing for clinics and polyclinics, with prescriptions ready in seconds.",l:["Appointment booking and follow-ups","Prescription templates","Fast billing and receipts"],k:[["Visits","64"],["Booked","22"],["Follow-ups","11"],["Collection","₹38k"]],r:[["T-012 · Dr. Sharma","In consult"],["T-013 · Dermatology","Waiting"],["T-014 · Follow-up","Booked"]]},
+ Lab:{t:"Lab Management System",d:"Sample to report without paperwork. Results arrive from analyzers, are verified, and reach patients on WhatsApp.",l:["Barcode sample tracking","Analyzer link and auto-verification","QR-verified reports and outsourced tests"],k:[["Samples","342"],["Pending","41"],["Verified","286"],["Sent","214"]],r:[["S-1182 · CBC, LFT","Verified"],["S-1183 · Thyroid profile","Running"],["S-1184 · Lipid profile","Collected"]]},
+ Pharmacy:{t:"Pharmacy Management",d:"Every batch tracked from purchase to sale, with near-expiry and low stock flagged before they cost you.",l:["Batch and expiry control","Purchase, returns and suppliers","Dispense against prescriptions"],k:[["Items","2,450"],["Low stock","18"],["Expiring","36"],["Sales","₹1.2L"]],r:[["Paracetamol 500 mg","Low stock"],["Amoxicillin 250 mg","Expires in 21 days"],["ORS sachet","In stock"]]}
+};
+const ROLES={
+ Owners:["Collection, admissions and department figures on one dashboard","End-of-day and audit reports","Key numbers on mobile"],
+ Doctors:["Own queue and appointments","Past visits, results and prescriptions together","Doctor-wise patient and share reports"],
+ Nurses:["Bed board by ward","Vitals, medication and intake/output charts","Notes handed over between shifts"],
+ "Lab and radiology":["Sample collection and barcode tracking","Analyzer results verified before release","Reports delivered on WhatsApp"],
+ Pharmacists:["Dispensing against prescriptions","Batch, expiry and low-stock alerts","Purchase, returns and supplier payments"],
+ Cashiers:["Fast billing with deposits, credit and returns","Vouchers posted straight from billing","Day book, ledgers and trial balance"]
+};
+const CMP=[["Patient record","Separate slips and duplicate files per counter","One patient ID with full visit, lab and billing history"],["Lab results","Technicians retype machine values","Direct analyzer link with auto-verification"],["Billing leakage","Unbilled tests, loose pharmacy stock, missed ward days","Closed-loop orders and automatic IPD charges"],["Accounts","Export to a separate accounting tool","Vouchers and ledgers update when a bill is paid"],["Staff and payroll","Biometric software and Excel sheets","HR, shifts and attendance on the same platform"],["Support","Remote-only vendor or freelancer","Setup, training and a support desk through go-live"]];
+const FAQ=[["Which product should we start with?","Pick the one that matches your main counter: Hospital for IPD and many departments, Clinic for OPD-led practices, Lab for diagnostics, Pharmacy for dispensing. You can add modules later on the same record."],["Can we move our existing data?","Yes. Patients, doctors, test and item masters, opening stock and balances can be imported during setup and checked with you before go-live."],["Does it work if the internet goes down?","Billing, registration and printing run on your local network. Internet is only needed for cloud backup, WhatsApp reports and the mobile app."],["Can we change how bills and reports look?","Yes. Use the print and report designer for bills, lab reports and dashboards, plus your own logo and follow-up messages."],["Which lab analyzers can be connected?","Common haematology, biochemistry and immunoassay analyzers. Share your machine models and we will confirm the interface before installation."],["How long does setup take?","A clinic, lab or pharmacy usually goes live in days. A multi-department hospital takes longer, depending on departments and data migration."]];
+
+function bars(el,data,color,unit,max){el.innerHTML=data.map((v,i)=>`<div class="flex h-full flex-1 flex-col justify-end"><span class="mb-1 text-center text-[11px] font-bold">${v}${unit}</span><div class="bar rounded-t-md" style="height:${v/max*100}%;background:${color};animation-delay:${i*60}ms"></div></div>`).join("")}
+function segs(el,keys,cls,on,fn){el.innerHTML="";keys.forEach(k=>{const b=document.createElement("button");b.textContent=k;b.dataset.k=k;b.onclick=()=>fn(k);el.append(b)});}
+function mark(el,k,a,b){el.querySelectorAll("button").forEach(x=>{const o=x.dataset.k===k;x.setAttribute("aria-pressed",o);x.className=(o?a:b)})}
+bars($("heroChart"),[40,52,47,60,66,38,30],"#F58220","",70);
+
+(function(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;setInterval(()=>{$("bpm").textContent=72+Math.floor(Math.random()*9);$("spo").textContent=(97+Math.floor(Math.random()*3))+"%"},1400)})();
+(function(){const c=[...$("flowChips").children].slice(1);if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;let i=0;setInterval(()=>{c.forEach((el,j)=>{const on=j===i;el.style.background=on?"#F58220":"";el.style.color=on?"#1A0E00":"";el.style.transform=on?"translateY(-3px)":"";el.style.transition="all .25s"});i=(i+1)%c.length},900)})();
+const SEG="rounded-lg px-3 py-2 text-sm font-bold sm:px-5 ",SON=SEG+"bg-deep text-white",SOFF=SEG+"text-mute";
+const CH="rounded-full border px-4 py-2 font-bold ",CON=CH+"border-brand bg-deep text-white",COFF=CH+"border-line text-mute";
+
+function showP(k){const p=PRODS[k];mark($("pTabs"),k,SON,SOFF);$("pTitle").textContent=p.t;$("pText").textContent=p.d;
+ $("pList").innerHTML=p.l.map(x=>`<li>✓ ${x}</li>`).join("");
+ $("pKpi").innerHTML=p.k.map(([a,b])=>`<div class="rounded-lg bg-sf p-3 text-center"><p class="text-xl font-extrabold text-brand">${b}</p><p class="text-[11px] text-mute">${a}</p></div>`).join("");
+ $("pRows").innerHTML=p.r.map(([a,b])=>`<li class="flex justify-between gap-3 rounded-lg border border-line bg-sf p-2.5"><span>${a}</span><b class="text-right text-acc">${b}</b></li>`).join("")}
+segs($("pTabs"),Object.keys(PRODS),0,0,showP);showP("Hospital");
+
+function showMod(k){mark($("tabs"),k,SON,SOFF);$("modGrid").innerHTML=MODS[k].map(a=>`<div class="flex items-center gap-3 rounded-xl border border-line bg-sf p-4"><span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-bg"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" fill="#F58220"/></svg></span><p class="text-sm font-bold">${a}</p></div>`).join("")}
+segs($("tabs"),Object.keys(MODS),0,0,showMod);showMod("All");
+
+function showR(k){mark($("rTabs"),k,CON,COFF);$("rList").innerHTML=ROLES[k].map(x=>`<li class="rounded-xl border border-line bg-sf p-5 text-sm">${x}</li>`).join("")}
+segs($("rTabs"),Object.keys(ROLES),0,0,showR);showR("Owners");
+
+const AN={"Patient volume":{t:"Patients per month",u:"",d:[1800,1950,2100,2050,2400,2650],c:"#1450B8"},"Revenue":{t:"Revenue per month (₹ lakh)",u:"L",d:[18,21,22,20,26,29],c:"#F58220"},"Bed occupancy":{t:"Bed occupancy (%)",u:"%",d:[68,72,75,71,80,86],c:"#1450B8"}};
+const mo=["Jun","Jul","Aug","Sep","Oct","Nov"];
+function showAn(k){const a=AN[k];$("anTitle").textContent=a.t;mark($("anBtns"),k,CON,COFF);bars($("anChart"),a.d,a.c,a.u,Math.max(...a.d)*1.1);$("anLabels").innerHTML=mo.map(m=>`<span class="flex-1 text-center">${m}</span>`).join("")}
+segs($("anBtns"),Object.keys(AN),0,0,showAn);showAn("Patient volume");
+
+$("cmp").innerHTML=CMP.map(([a,b,c])=>`<tr class="border-t border-line align-top"><td class="p-4 font-bold">${a}</td><td class="p-4 text-mute">${b}</td><td class="p-4 font-semibold text-brand">${c}</td></tr>`).join("");
+$("faqList").innerHTML=FAQ.map(([q,a])=>`<details class="rounded-xl border border-line bg-sf p-5"><summary class="flex items-center justify-between gap-4 font-bold">${q}<span class="pm text-xl text-acc transition-transform">+</span></summary><p class="mt-3 text-sm text-mute">${a}</p></details>`).join("");
+
+function setBill(x){document.querySelectorAll("#billing button").forEach(b=>b.className="rounded-lg px-4 py-2 "+(b.dataset.b===x?"bg-deep text-white":"text-mute"));document.querySelectorAll(".price").forEach(p=>p.textContent="₹"+Number(p.dataset[x]).toLocaleString("en-IN"))}
+document.querySelectorAll("#billing button").forEach(b=>b.onclick=()=>setBill(b.dataset.b));setBill("m");
+
+const POSTS=[
+{slug:"what-is-a-hospital-management-system",title:"What is a hospital management system, and does your hospital need one?",cat:"Basics",date:"20 Nov 2026",read:"4 min",ex:"A plain-language guide to what hospital software covers and how to start without disrupting daily work.",body:[
+["p","A hospital management system (HMS) is software that connects the front desk, doctors, nurses, laboratory, pharmacy and accounts through a single patient record. Instead of every department keeping its own slips and registers, everyone works from the same data."],
+["h","What it usually covers"],
+["ul",["Registration and appointments","OPD and IPD care, including beds, wards and nursing notes","Laboratory, radiology and pharmacy orders","Billing, insurance and accounts","Reports and dashboards for management"]],
+["h","Why it matters"],
+["p","A patient is registered once, orders reach the right department without retyping, and charges land on the bill as services happen. That means fewer errors, shorter queues and fewer missed charges."],
+["h","Where to start"],
+["p","You do not have to switch everything on at once. Many facilities begin with registration, billing and the lab, then add IPD, pharmacy and analytics when the team is comfortable."]]},
+{slug:"seven-signs-your-clinic-has-outgrown-paper",title:"Seven signs your clinic has outgrown paper registers",cat:"Clinics",date:"13 Nov 2026",read:"3 min",ex:"If these sound familiar, it may be time to move your clinic to software.",body:[
+["p","Paper registers and spreadsheets work for a while. Then the clinic grows, and small problems start costing real time and money. Watch for these signs."],
+["ul",["Patients repeat their history at every visit","Finding an old file takes minutes, not seconds","The day’s collection never matches the cash drawer","You cannot tell which doctor or service earns what","Medicines run out, or expire, without warning","Reports reach patients late or with mistakes","Knowledge leaves with a staff member who quits"]],
+["h","What changes with software"],
+["p","Appointments, prescriptions and billing live in one place. Patient history is a search away, daily collection is reported automatically, and the owner can see the numbers on a phone."],
+["p","Start small: appointments, billing and prescriptions are enough for most clinics in the first month."]]},
+{slug:"how-analyzer-integration-reduces-lab-errors",title:"How analyzer integration reduces errors in the pathology lab",cat:"Laboratory",date:"06 Nov 2026",read:"4 min",ex:"Why connecting your machines to the lab software saves time and protects report accuracy.",body:[
+["p","In many labs, a technician reads values off the analyzer screen and types them into the report. Every retyped number is a chance for a mistake, and the time adds up across hundreds of tests."],
+["h","What integration changes"],
+["ul",["Results flow from the machine into the sample’s worklist automatically","Barcode labels tie each result to the right patient and sample","Auto-verification checks values against reference ranges and flags unusual results for review","Verified reports can be sent by WhatsApp, SMS or email with a QR code for authenticity"]],
+["h","Before you buy"],
+["p","Interfaces depend on the analyzer model and its output options, so confirm compatibility with your vendor before installation. Share your machine models with the software team early, so the setup and testing are planned."],
+["p","Integration does not replace the pathologist’s review. It removes manual typing so staff can focus on checking results."]]},
+{slug:"checklist-for-choosing-hospital-software",title:"A practical checklist for choosing hospital software",cat:"Buying guide",date:"30 Oct 2026",read:"5 min",ex:"Questions to ask every vendor before you sign, and what to look for in a demo.",body:[
+["p","Hospital software touches every department, so choosing well matters. Use these questions to compare vendors fairly."],
+["ul",["Does it cover the modules you need today and the ones you will want in two years?","Does billing keep working on the local network if the internet drops?","Can it connect to your lab analyzers, printers and barcode scanners?","Are roles and permissions detailed enough for your staff structure?","Is there an audit trail for edits, refunds and discounts?","Can your existing patient, doctor and item data be imported?","What do training, setup and support include, and for how long?","Is pricing clear about users, branches and add-on modules?"]],
+["h","Make the demo count"],
+["p","Ask the vendor to run a real day of your workflow: register a patient, order tests, bill, dispense and close the day. Involve the people who will use it, such as the front desk, nurse, lab technician and accountant."],
+["p","Finally, speak to a facility of similar size that already uses the system."]]},
+{slug:"stopping-revenue-leakage-in-opd-and-ipd-billing",title:"Stopping revenue leakage in OPD and IPD billing",cat:"Finance",date:"23 Oct 2026",read:"4 min",ex:"Where hospitals quietly lose income, and how connected billing closes the gaps.",body:[
+["p","Revenue leakage is income a hospital earns but never collects. It rarely comes from one big mistake. It comes from many small gaps between departments."],
+["h","Common places it happens"],
+["ul",["Tests or procedures performed but never billed","Medicines dispensed without a matching bill","Daily bed, nursing or doctor-visit charges forgotten","Discounts given without approval","Patient deposits and credit not tracked","Doctor shares calculated by hand and disputed later"]],
+["h","How connected billing helps"],
+["p","When orders, services and billing share one record, charges post automatically as work is done. Lab and pharmacy can release only after billing clearance. Discounts can need manager approval, and every edit or refund is logged."],
+["p","The day closes with a collection report that matches the cash and card totals, so differences show up the same day."]]},
+{slug:"data-security-basics-for-hospital-software",title:"Data security basics for hospital software",cat:"Security",date:"16 Oct 2026",read:"4 min",ex:"Roles, audit trails and backups: the essentials that protect patient data.",body:[
+["p","Patient records are among the most sensitive data a facility holds. A few basic controls go a long way."],
+["h","Four controls to look for"],
+["ul",["Role-based access, so each person sees only what their job needs","An audit trail that records who changed or deleted what, and when","Regular encrypted backups, with a copy stored away from the main computer","Strong, individual logins, never shared passwords"]],
+["h","Habits that matter"],
+["p","Remove access the day someone leaves. Keep the software and operating system updated. Test restoring a backup at least once, because a backup you cannot restore is not protection."],
+["p","Also follow the data-protection and medical record rules that apply in your country, and ask your vendor how their system supports them."]]}
+];
+const CATC={Basics:["#1450B8","#0B2E78"],Clinics:["#F58220","#C25E0A"],Laboratory:["#0F9D8A","#0B6E62"],"Buying guide":["#6A4FD1","#4A34A0"],Finance:["#1450B8","#F58220"],Security:["#0B2E78","#1450B8"]};
+const cover=(c,h)=>`<div class="relative grid ${h} place-items-center overflow-hidden" style="background:linear-gradient(135deg,${CATC[c][0]},${CATC[c][1]})"><svg viewBox="0 0 240 100" class="absolute inset-0 h-full w-full opacity-20" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 50h70l8-6 8 6h34l8 4 10-34 10 46 8-16h84" fill="none" stroke="#fff" stroke-width="2"/></svg><span class="relative rounded-full bg-white/20 px-3 py-1 text-xs font-bold text-white">${c}</span></div>`;
+const pcard=(p,h)=>`<a href="#blog-${p.slug}" class="flex flex-col overflow-hidden rounded-2xl border border-line bg-sf">${cover(p.cat,h)}<div class="flex flex-1 flex-col p-5"><p class="text-xs text-mute">${p.date} &middot; ${p.read} read</p><h3 class="mt-2 text-lg font-extrabold">${p.title}</h3><p class="mt-2 flex-1 text-sm text-mute">${p.ex}</p><p class="mt-4 text-sm font-bold text-brand">Read article</p></div></a>`;
+function renderBlog(f){const L=POSTS.filter(p=>f==="All"||p.cat===f);
+ $("bChips").innerHTML=["All",...new Set(POSTS.map(p=>p.cat))].map(k=>`<button data-k="${k}" class="${k===f?CON:COFF}">${k}</button>`).join("");
+ $("bGrid").innerHTML=L.map(p=>pcard(p,"h-36")).join("")}
+$("bChips").onclick=e=>{const k=e.target.dataset.k;if(k)renderBlog(k)};
+renderBlog("All");
+let curPost=null;
+function showPost(p){curPost=p;const i=POSTS.indexOf(p);
+ $("bCat").textContent=p.cat;$("bTitle").textContent=p.title;$("bMeta").textContent=p.date+" \u00b7 "+p.read+" read \u00b7 By the Ridhi Sidhi team";
+ $("bCover").innerHTML=cover(p.cat,"h-44 sm:h-60");
+ $("bBody").innerHTML=p.body.map(([t,v])=>t==="h"?`<h2 class="mt-8 text-2xl font-extrabold">${v}</h2>`:t==="ul"?`<ul class="mt-4 space-y-2">${v.map(x=>`<li class="flex gap-3"><span class="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-acc"></span><span>${x}</span></li>`).join("")}</ul>`:`<p class="mt-4 text-mute">${v}</p>`).join("");
+ $("bRel").innerHTML=[1,2].map(n=>POSTS[(i+n)%POSTS.length]).map(x=>pcard(x,"h-24")).join("")}
+const PAGES=["home","about","why-us","blog","blog-article","products","modules","analytics","pricing","contact"];
+const LBL={home:"Home",about:"About",products:"Products",modules:"Modules",analytics:"Analytics",pricing:"Pricing",contact:"Contact Us","why-us":"Why Choose Us",blog:"Blog","blog-article":"Blog"};
+const ALIAS={"products-hospital":["products","Hospital"],"products-clinic":["products","Clinic"],"products-lab":["products","Lab"],"products-pharmacy":["products","Pharmacy"],"faq":["contact","faqSec"]};
+const MENU=[
+ {k:"home",t:"Home"},
+ {k:"products",t:"Products",kids:[["products-hospital","Hospital Management System","OPD to discharge, billing and accounts for hospitals."]]},
+ {k:"pricing",t:"Pricing"},{k:"blog",t:"Blog"},
+ {k:"about",t:"About",kids:[["about","About Us","Who we are and what we build."],["why-us","Why choose us","One platform compared with separate tools."]] },
+ {k:"contact",t:"Contact Us"}
+];
+const CARET='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+$("dnav").innerHTML=MENU.map(m=>m.kids?`<div class="relative" data-grp><button type="button" data-n="${m.k}" aria-haspopup="true" aria-expanded="false">${m.t}${CARET}</button><div class="dd rounded-2xl border border-line bg-sf p-2 shadow-xl">${m.kids.map(([k,t,d])=>`<a href="#${k}" class="block rounded-xl px-4 py-3 hover:bg-bg"><span class="block text-sm font-bold">${t}</span><span class="mt-0.5 block text-xs font-normal text-mute">${d}</span></a>`).join("")}</div></div>`:`<a href="#${m.k}" data-n="${m.k}">${m.t}</a>`).join("");
+$("dlinks").innerHTML=MENU.map(m=>m.kids?`<div><button type="button" data-n="${m.k}" aria-expanded="false" class="dgb flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-base font-bold">${m.t}${CARET}</button><div class="hidden space-y-1 pb-2 pl-3">${m.kids.map(([k,t,d])=>`<a href="#${k}" class="block rounded-lg px-4 py-2"><span class="block text-sm font-bold">${t}</span><span class="block text-xs text-mute">${d}</span></a>`).join("")}</div></div>`:`<a href="#${m.k}" data-n="${m.k}" class="block rounded-xl px-4 py-3 text-base font-bold">${m.t}</a>`).join("");
+const GRP={"why-us":"about","blog-article":"blog"};
+function route(){let h=location.hash.slice(1),pg=h,sc=null;
+ if(ALIAS[h]){pg=ALIAS[h][0];if(pg==="products")showP(ALIAS[h][1]);else sc=ALIAS[h][1]}
+ if(h.startsWith("blog-")){const bp=POSTS.find(x=>"blog-"+x.slug===h);if(bp){pg="blog-article";showPost(bp)}}
+ if(!PAGES.includes(pg))pg="home";
+ document.querySelectorAll("[data-page]").forEach(p=>p.classList.toggle("on",p.dataset.page===pg));
+ const cur=GRP[pg]||pg;
+ document.querySelectorAll("#dnav [data-n]").forEach(a=>{const on=a.dataset.n===cur;a.className="flex items-center gap-1 rounded-lg px-3 py-2 "+(on?"font-extrabold text-brand underline decoration-acc decoration-2 underline-offset-8":"text-mute hover:text-ink")});
+ document.querySelectorAll("#dlinks [data-n]").forEach(a=>{const on=a.dataset.n===cur;if(a.tagName==="BUTTON"){a.classList.toggle("bg-deep",on);a.classList.toggle("text-white",on)}else a.className="block rounded-xl px-4 py-3 text-base font-bold "+(on?"bg-deep text-white":"text-ink hover:bg-bg")});
+ document.title=(pg==="home"?"":(pg==="blog-article"?curPost.title:LBL[pg])+" \u00b7 ")+"Ridhi Sidhi HMS";
+ document.querySelectorAll("#dnav .open").forEach(g=>g.classList.remove("open"));
+ const ae=document.activeElement;if(ae&&ae.closest&&ae.closest("#dnav"))ae.blur();
+ const t=sc&&$(sc);if(t)t.scrollIntoView({behavior:"instant",block:"start"});else window.scrollTo({top:0,behavior:"instant"})}
+addEventListener("hashchange",route);route();
+$("dnav").addEventListener("click",e=>{const b=e.target.closest("button[aria-haspopup]");if(!b)return;const g=b.parentElement,o=!g.classList.contains("open");document.querySelectorAll("#dnav .open").forEach(x=>x.classList.remove("open"));g.classList.toggle("open",o);b.setAttribute("aria-expanded",o)});
+document.addEventListener("click",e=>{if(!e.target.closest("#dnav"))document.querySelectorAll("#dnav .open").forEach(x=>x.classList.remove("open"))});
+addEventListener("keydown",e=>{if(e.key==="Escape"){document.querySelectorAll("#dnav .open").forEach(x=>x.classList.remove("open"));const a=document.activeElement;if(a&&a.closest&&a.closest("#dnav"))a.blur()}});
+$("dlinks").addEventListener("click",e=>{const b=e.target.closest(".dgb");if(!b)return;const k=b.nextElementSibling,o=k.classList.toggle("hidden")===false;b.setAttribute("aria-expanded",o)});
+$("skip").onclick=e=>{e.preventDefault();const m=document.querySelector("main");m.tabIndex=-1;m.focus()};
+$("homeMods").innerHTML=["Clinical","Finance","Admin","Analytics"].map(k=>`<a href="#modules" class="rounded-2xl border border-line bg-sf p-5"><p class="text-3xl font-extrabold text-acc">${MODS[k].length}</p><p class="font-extrabold">${k}</p><p class="mt-2 text-sm text-mute">${MODS[k].slice(0,3).join(", ")} and more</p></a>`).join("");
+bars($("homeChart"),AN["Revenue"].d,"#F58220","L",32);
+
+const X=(cx,cy,r,c)=>`<rect x="${cx-r/3}" y="${cy-r}" width="${2*r/3}" height="${2*r}" rx="1.5" fill="${c}"/><rect x="${cx-r}" y="${cy-r/3}" width="${2*r}" height="${2*r/3}" rx="1.5" fill="${c}"/>`;
+const B=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="var(--sf)" stroke="#1450B8" stroke-width="2"/>`;
+const WIN=(x,y,c,r,s)=>{let o="";for(let i=0;i<c;i++)for(let j=0;j<r;j++)o+=`<rect x="${x+i*(s+8)}" y="${y+j*(s+8)}" width="${s}" height="${s-4}" rx="2" fill="rgba(20,80,184,.28)"/>`;return o};
+const D=(x,w)=>`<rect x="${x}" y="98" width="${w}" height="26" rx="2" fill="#F58220"/>`;
+const RED="#E5322D";
+const ART={
+ hospital:B(60,40,120,84)+WIN(72,52,4,2,18)+D(111,18)+X(120,26,13,RED),
+ clinic:B(80,64,80,60)+WIN(92,74,3,1,16)+D(111,18)+X(120,48,10,RED),
+ lab:`<path d="M105 24h30v34l33 60a7 7 0 0 1-6 10H78a7 7 0 0 1-6-10l33-60z" fill="var(--sf)" stroke="#1450B8" stroke-width="2"/><path d="M89 88h62l17 30a7 7 0 0 1-6 10H78a7 7 0 0 1-6-10z" fill="#F58220" opacity=".85"/><circle cx="108" cy="108" r="5" fill="#fff" opacity=".7"/><circle cx="128" cy="98" r="3.5" fill="#fff" opacity=".7"/><circle cx="140" cy="114" r="4" fill="#fff" opacity=".7"/>`,
+ pharmacy:`<g transform="rotate(-30 120 72)"><rect x="66" y="52" width="108" height="42" rx="21" fill="#F58220"/><path d="M120 52h33a21 21 0 0 1 0 42h-33z" fill="var(--sf)"/><rect x="66" y="52" width="108" height="42" rx="21" fill="none" stroke="#1450B8" stroke-width="2"/></g>`+X(196,34,9,RED)+X(40,100,7,"#1450B8"),
+ eye:`<path d="M36 76q84-64 168 0q-84 64-168 0z" fill="var(--sf)" stroke="#1450B8" stroke-width="2"/><circle cx="120" cy="76" r="24" fill="#1450B8"/><circle cx="120" cy="76" r="10" fill="#0B1B3F"/><circle cx="111" cy="68" r="4" fill="#fff"/>`+X(204,30,8,"#F58220"),
+ bed:`<rect x="44" y="64" width="8" height="60" rx="2" fill="#1450B8"/><rect x="44" y="90" width="150" height="16" rx="4" fill="#1450B8"/><rect x="186" y="82" width="8" height="42" rx="2" fill="#1450B8"/><rect x="58" y="76" width="34" height="14" rx="7" fill="var(--sf)" stroke="#1450B8" stroke-width="2"/><rect x="98" y="78" width="88" height="14" rx="7" fill="#F58220"/>`+X(120,40,14,RED),
+ blood:`<path d="M120 22C120 22 84 66 84 90a36 36 0 0 0 72 0c0-24-36-68-36-68z" fill="${RED}"/><path d="M104 86a16 16 0 0 0 10 22" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".55"/><path d="M190 52s-10 14-10 22a10 10 0 0 0 20 0c0-8-10-22-10-22z" fill="#F58220"/><path d="M52 70s-8 11-8 18a8 8 0 0 0 16 0c0-7-8-18-8-18z" fill="#1450B8"/>`,
+ chain:B(24,72,60,52)+WIN(34,82,2,1,18)+B(90,42,60,82)+WIN(100,54,2,2,18)+D(112,16)+B(156,72,60,52)+WIN(166,82,2,1,18)+X(120,28,9,RED)
+};
+const FAC=[
+ ["Multispecialty hospitals","hospital",["IPD, bed board and OT","Nursing station and discharge summary","Insurance, TPA and accounts"]],
+ ["Clinics and polyclinics","clinic",["Appointments and waiting list","E-prescriptions per doctor","Fast billing and receipts"]],
+ ["Diagnostic and pathology labs","lab",["Barcode sample tracking","Analyzer link and auto-verification","QR-verified reports on WhatsApp"]],
+ ["Pharmacies and medical stores","pharmacy",["Batch and expiry control","Purchase and supplier payments","Dispensing against prescriptions"]],
+ ["Eye, dental and specialty centres","eye",["Custom EMR templates","Treatment packages and estimates","Follow-up SMS reminders"]],
+ ["Nursing homes and maternity centres","bed",["Ward and bed management","Nursing notes and charts","Diet, laundry and housekeeping"]],
+ ["Blood banks","blood",["Donor records","Stock tracking by blood group","Issue and usage reports"]],
+ ["Hospital chains","chain",["One login for every branch","Group-level analytics","Custom enterprise workflows"]]
+];
+const TINT=["rgba(20,80,184,.10)","rgba(245,130,32,.14)"];
+const sl=$("slider");
+sl.innerHTML=FAC.map(([t,k,l],i)=>`<article class="w-[82%] max-w-xs shrink-0 overflow-hidden rounded-2xl border border-line bg-bg sm:w-80"><svg viewBox="0 0 240 150" class="block w-full" role="img" aria-label="${t}"><rect width="240" height="150" fill="${TINT[i%2]}"/><rect y="124" width="240" height="26" fill="var(--line)"/>${ART[k]}</svg><div class="p-5"><h3 class="font-extrabold">${t}</h3><ul class="mt-3 space-y-1.5 text-sm text-mute">${l.map(x=>`<li>✓ ${x}</li>`).join("")}</ul></div></article>`).join("");
+$("sDots").innerHTML=FAC.map((f,i)=>`<button aria-label="Show ${f[0]}" data-i="${i}" class="h-2.5 w-2.5 rounded-full"></button>`).join("");
+const step=()=>sl.children[0].offsetWidth+16;
+function dots(){const i=Math.min(FAC.length-1,Math.round(sl.scrollLeft/step()));$("sDots").querySelectorAll("button").forEach((b,j)=>b.style.background=j===i?"#F58220":"var(--line)")}
+function go(d){if(d>0&&sl.scrollLeft+sl.clientWidth>=sl.scrollWidth-6)sl.scrollTo({left:0,behavior:"smooth"});else if(d<0&&sl.scrollLeft<6)sl.scrollTo({left:sl.scrollWidth,behavior:"smooth"});else sl.scrollBy({left:d*step(),behavior:"smooth"})}
+$("sNext").onclick=()=>go(1);$("sPrev").onclick=()=>go(-1);
+$("sDots").onclick=e=>{const i=e.target.dataset.i;if(i!=null)sl.scrollTo({left:i*step(),behavior:"smooth"})};
+sl.addEventListener("scroll",dots,{passive:true});dots();
+let hold=false;["mouseenter","focusin","touchstart"].forEach(ev=>sl.parentElement.addEventListener(ev,()=>hold=true,{passive:true}));["mouseleave","focusout"].forEach(ev=>sl.parentElement.addEventListener(ev,()=>hold=false));
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches)setInterval(()=>{if(!hold&&sl.offsetParent)go(1)},3500);
+
+(function(){const dr=$("drawer"),sc=$("scrim"),mb=$("menuBtn");
+$("dLogo").src=document.querySelector("header img").src;
+$("dContact").innerHTML=$("tbContact").innerHTML.replace("hidden sm:inline","").replace('<span class="sm:hidden">Email us</span>',"");
+$("dSocial").innerHTML=$("tbSocial").innerHTML.replace(/bg-white\/10/g,"bg-deep text-white").replace(/h-8 w-8/g,"h-10 w-10");
+function menu(o){dr.classList.toggle("open",o);sc.classList.toggle("open",o);mb.setAttribute("aria-expanded",o);document.body.style.overflow=o?"hidden":"";(o?$("dClose"):mb).focus()}
+mb.onclick=()=>menu(true);$("dClose").onclick=()=>menu(false);sc.onclick=()=>menu(false);
+addEventListener("keydown",e=>{if(e.key==="Escape"&&dr.classList.contains("open"))menu(false)});
+dr.addEventListener("click",e=>{if(e.target.closest("#dlinks a,a[href^='#']"))menu(false)});
+matchMedia("(min-width:1024px)").addEventListener("change",e=>{if(e.matches&&dr.classList.contains("open"))menu(false)});
+})();
+
+const OFFICE={address:"",hours:""};
+const aT=OFFICE.address||"Visit address shared when you book",hT=OFFICE.hours||"Call to confirm timings";
+["oAddr","oAddrH","oAddr2"].forEach(i=>$(i).textContent=aT);["oHours","oHoursH"].forEach(i=>$(i).textContent=hT);
+document.querySelectorAll(".oMapLink").forEach(m=>m.href="https://maps.google.com/?q="+encodeURIComponent(OFFICE.address||"Ridhi Sidhi Software"));
+</script>
+</body>
+</html>
